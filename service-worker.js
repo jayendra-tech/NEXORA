@@ -1,11 +1,6 @@
-/* ======================================
-   NEXORA Service Worker
-   Offline Support & Cache Management
-====================================== */
+const CACHE_NAME = "nexora-cache-v2";
 
-const CACHE_NAME = "nexora-cache-v1";
-
-const APP_FILES = [
+const FILES = [
   "./",
   "./index.html",
   "./style.css",
@@ -13,17 +8,13 @@ const APP_FILES = [
   "./manifest.json"
 ];
 
-/* INSTALL */
-
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_FILES))
+      .then(cache => cache.addAll(FILES))
       .then(() => self.skipWaiting())
   );
 });
-
-/* ACTIVATE */
 
 self.addEventListener("activate", event => {
   event.waitUntil(
@@ -37,49 +28,39 @@ self.addEventListener("activate", event => {
   );
 });
 
-/* FETCH */
-
 self.addEventListener("fetch", event => {
-  const request = event.request;
+  if (event.request.method !== "GET") return;
 
-  if (request.method !== "GET") return;
-
-  const url = new URL(request.url);
+  const url = new URL(event.request.url);
 
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === "navigate") {
+  if (event.request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(event.request)
         .then(response => {
           const copy = response.clone();
-
-          caches.open(CACHE_NAME)
-            .then(cache => cache.put("./index.html", copy));
-
+          caches.open(CACHE_NAME).then(cache =>
+            cache.put("./index.html", copy)
+          );
           return response;
         })
-        .catch(async () => {
-          return await caches.match(request) ||
-            await caches.match("./index.html");
-        })
+        .catch(() => caches.match("./index.html"))
     );
-
     return;
   }
 
   event.respondWith(
-    caches.match(request).then(cached => {
+    caches.match(event.request).then(cached => {
       if (cached) return cached;
 
-      return fetch(request).then(response => {
+      return fetch(event.request).then(response => {
         if (response.ok) {
           const copy = response.clone();
-
-          caches.open(CACHE_NAME)
-            .then(cache => cache.put(request, copy));
+          caches.open(CACHE_NAME).then(cache =>
+            cache.put(event.request, copy)
+          );
         }
-
         return response;
       });
     })
