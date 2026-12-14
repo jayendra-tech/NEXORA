@@ -4,857 +4,614 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d20">
+<meta name="description" content="NEXORA — Explore Beyond Tomorrow">
 <title>NEXORA — Explore Beyond Tomorrow</title>
 
 <style>
 :root {
   --bg:#080d20;
-  --panel:#111a32;
-  --card:#151f3b;
-  --text:#f3f6ff;
-  --muted:#aab6d3;
-  --blue:#38bdf8;
-  --purple:#a78bfa;
-  --border:#293858;
-  --shadow:rgba(56,189,248,.12);
+  --panel:#111a35;
+  --panel2:#172344;
+  --text:#f4f7ff;
+  --muted:#aab6d4;
+  --blue:#3987ff;
+  --purple:#9b5cff;
+  --border:rgba(255,255,255,.1);
 }
-
-body.light {
-  --bg:#f3f6fc;
-  --panel:#ffffff;
-  --card:#ffffff;
-  --text:#17233d;
-  --muted:#59677f;
-  --blue:#087fc0;
-  --purple:#7953d6;
-  --border:#dce3ef;
-  --shadow:rgba(30,60,100,.08);
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;min-height:100vh;
+  transition:.3s;
 }
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+body.light{
+  --bg:#f2f5ff;--panel:#fff;--panel2:#e8edff;
+  --text:#17213b;--muted:#5d6985;
+  --border:rgba(20,40,90,.13);
 }
-
-body {
-  font-family:Arial, sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  transition:background .25s,color .25s;
-}
-
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:var(--panel);
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:16px 5%;
   border-bottom:1px solid var(--border);
-  padding:15px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+  position:sticky;top:0;background:var(--bg);z-index:10;
 }
-
-.logo {
-  font-size:22px;
-  font-weight:900;
-  letter-spacing:2px;
-  color:var(--blue);
+.logo{font-size:23px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--blue)}
+.container{max-width:1050px;margin:auto;padding:25px 18px}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  padding:22px;border-radius:20px;margin:16px 0;
 }
-
-.logo span { color:var(--purple); }
-
-.header-btn {
+h1{font-size:clamp(30px,7vw,54px);margin:12px 0}
+h2{margin-bottom:12px}
+p{line-height:1.65;color:var(--muted);margin:8px 0}
+button{
+  border:0;border-radius:12px;padding:12px 18px;
+  color:white;background:linear-gradient(110deg,var(--blue),var(--purple));
+  font-weight:bold;margin:5px 3px;
+}
+.secondary{
+  background:var(--panel2);color:var(--text);
   border:1px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-  padding:9px 12px;
-  border-radius:10px;
-  cursor:pointer;
 }
-
-main {
-  max-width:950px;
-  margin:auto;
-  padding:20px 15px 50px;
+input,select,textarea{
+  width:100%;padding:13px;margin:8px 0;
+  border-radius:10px;border:1px solid var(--border);
+  background:var(--panel2);color:var(--text);
 }
-
-.hero {
-  text-align:center;
-  padding:55px 12px 35px;
+textarea{min-height:100px;resize:vertical}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;margin-top:18px;
 }
-
-.hero h1 {
-  font-size:clamp(32px,8vw,53px);
-  margin-bottom:15px;
-  background:linear-gradient(90deg,var(--blue),var(--purple));
-  -webkit-background-clip:text;
-  color:transparent;
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:17px;padding:20px;cursor:pointer;transition:.2s;
 }
-
-.hero p {
-  color:var(--muted);
-  line-height:1.7;
-  max-width:600px;
-  margin:auto;
-}
-
-.tag {
-  display:inline-block;
-  color:var(--blue);
+.card:hover{transform:translateY(-4px);border-color:var(--blue)}
+.icon{font-size:32px;margin-bottom:12px}
+.tag{color:#8cbaff;font-size:12px;letter-spacing:2px;font-weight:bold}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.nav button{font-size:13px}
+.hero{
+  padding:35px 20px;border-radius:22px;
+  background:radial-gradient(circle at top right,#47328a,transparent 48%),
+  linear-gradient(120deg,#101d40,#10132b);
   border:1px solid var(--border);
-  border-radius:30px;
-  padding:7px 13px;
-  margin-bottom:20px;
-  font-size:12px;
 }
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:14px;
-  margin-top:25px;
+body.light .hero{background:linear-gradient(120deg,#dce7ff,#eee5ff)}
+body.light .hero p{color:#465574}
+.notice{
+  font-size:12px;color:var(--muted);padding:12px;
+  background:var(--panel2);border-radius:10px;margin:12px 0;
 }
-
-.card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:22px 15px;
-  cursor:pointer;
-  transition:.2s;
-  text-align:left;
-  color:var(--text);
+.item{padding:14px;border-bottom:1px solid var(--border)}
+#splash{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;text-align:center;
+  background:radial-gradient(circle,#202d62,#080d20 65%);
 }
-
-.card:hover {
-  transform:translateY(-4px);
-  border-color:var(--blue);
-  box-shadow:0 8px 25px var(--shadow);
+.splashLogo{
+  font-size:48px;font-weight:900;letter-spacing:8px;
+  animation:glow 1.8s infinite alternate;
 }
-
-.card .icon {
-  font-size:30px;
-  margin-bottom:13px;
+.splashLogo span{color:#58a2ff}
+@keyframes glow{
+  from{text-shadow:0 0 8px #3987ff}
+  to{text-shadow:0 0 35px #9b5cff,0 0 60px #3987ff}
 }
-
-.card h3 {
-  margin-bottom:8px;
-  font-size:17px;
-}
-
-.card p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-}
-
-.page { display:none; }
-.page.active { display:block; }
-
-.page-title {
-  font-size:30px;
-  margin:22px 0 10px;
-  color:var(--blue);
-}
-
-.subtitle {
-  color:var(--muted);
-  line-height:1.6;
-  margin-bottom:22px;
-}
-
-.box {
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:18px;
-  border-radius:15px;
-  margin:14px 0;
-  line-height:1.7;
-}
-
-.box h3 {
-  color:var(--purple);
-  margin-bottom:9px;
-}
-
-.box p, .box li {
-  color:var(--muted);
-  line-height:1.7;
-}
-
-.box ul {
-  padding-left:20px;
-}
-
-.btn {
-  background:linear-gradient(100deg,#168fd1,#7953d6);
-  color:white;
-  border:0;
-  border-radius:10px;
-  padding:12px 17px;
-  cursor:pointer;
-  font-weight:bold;
-  margin:7px 5px 7px 0;
-}
-
-.back {
-  background:var(--card);
-  color:var(--text);
-  border:1px solid var(--border);
-  margin-top:22px;
-}
-
-details {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:15px;
-  margin:12px 0;
-}
-
-summary {
-  cursor:pointer;
-  color:var(--blue);
-  font-weight:bold;
-}
-
-details p {
-  color:var(--muted);
-  line-height:1.7;
-  margin-top:12px;
-}
-
-select, input, textarea {
-  width:100%;
-  background:var(--card);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:12px;
-  margin:8px 0 15px;
-  font-size:15px;
-}
-
-textarea {
-  min-height:100px;
-  resize:vertical;
-}
-
-.note {
-  border-left:3px solid var(--blue);
-  padding:12px;
-  background:var(--card);
-  color:var(--muted);
-  border-radius:5px;
-  line-height:1.6;
-  margin:15px 0;
-  font-size:13px;
-}
-
-.idea {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:14px;
-  margin:12px 0;
-}
-
-.idea p {
-  color:var(--muted);
-  margin:8px 0;
-  line-height:1.6;
-  white-space:pre-wrap;
-}
-
-.small {
-  font-size:12px;
-  color:var(--muted);
-}
-
-footer {
-  border-top:1px solid var(--border);
-  text-align:center;
-  padding:25px 10px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-@media(max-width:480px) {
-  header { padding:12px; }
-  .logo { font-size:19px; }
-  main { padding:12px 13px 35px; }
-  .hero { padding-top:40px; }
-  .page-title { font-size:26px; }
+#app{min-height:100vh}
+@media(max-width:500px){
+  header{padding:13px}
+  .logo{font-size:19px}
+  .container{padding:17px 13px}
+  .panel{padding:17px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- SPLASH SCREEN -->
+<section id="splash">
+  <div class="splashLogo">N<span>EXORA</span></div>
+  <p>EXPLORE BEYOND TOMORROW</p>
+  <p>Initializing your universe...</p>
+</section>
+
+<div id="app" class="hidden">
+
 <header>
-  <div class="logo">NEX<span>ORA</span></div>
-  <button class="header-btn" onclick="openPage('settings')">⚙️ Settings</button>
+  <div class="logo">N<span>EXORA</span></div>
+  <button class="secondary" onclick="showPage('settings')">⚙ Settings</button>
 </header>
 
-<main>
+<main class="container">
+
+<!-- WELCOME -->
+<section id="welcome" class="page hidden">
+  <div class="hero">
+    <div class="tag">WELCOME TO YOUR UNIVERSE</div>
+    <h1>Explore Beyond Tomorrow.</h1>
+    <p>Discover technology, explore space, learn new skills and share your ideas.</p>
+    <button onclick="showPage('setup')">Get Started →</button>
+  </div>
+</section>
+
+<!-- COUNTRY AND LANGUAGE -->
+<section id="setup" class="page hidden">
+  <div class="panel">
+    <div class="tag">PERSONALIZE YOUR EXPERIENCE</div>
+    <h2>Choose your country</h2>
+
+    <input id="country" list="countries" placeholder="Search your country">
+
+    <datalist id="countries">
+      <option value="India">
+      <option value="United States">
+      <option value="United Kingdom">
+      <option value="Canada">
+      <option value="Australia">
+      <option value="Germany">
+      <option value="France">
+      <option value="Japan">
+      <option value="China">
+      <option value="Brazil">
+      <option value="Pakistan">
+      <option value="Nepal">
+      <option value="Bangladesh">
+      <option value="South Africa">
+      <option value="United Arab Emirates">
+      <option value="Saudi Arabia">
+      <option value="Singapore">
+      <option value="New Zealand">
+      <option value="Indonesia">
+      <option value="Malaysia">
+      <option value="Italy">
+      <option value="Spain">
+      <option value="Mexico">
+      <option value="South Korea">
+      <option value="Sri Lanka">
+      <option value="Thailand">
+    </datalist>
+
+    <h2>Choose your language</h2>
+    <select id="language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+
+    <button onclick="saveSetup()">Continue →</button>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page hidden">
+  <div class="panel">
+    <div class="tag">YOUR NEXORA JOURNEY</div>
+    <h2>Welcome aboard!</h2>
+    <p>Account login will be connected after secure backend setup.</p>
+
+    <button onclick="demoLogin()">Continue with Google</button>
+    <button class="secondary" onclick="demoLogin()">Continue with Mobile</button>
+
+    <div class="notice">
+      Demo mode: No email, phone number or password is collected.
+      Real authentication is not active yet.
+    </div>
+
+    <button class="secondary" onclick="enterGuest()">Explore as Guest</button>
+  </div>
+</section>
 
 <!-- HOME -->
-<section id="home" class="page active">
+<section id="home" class="page hidden">
   <div class="hero">
-    <span class="tag">THE FUTURE STARTS HERE</span>
-    <h1>Explore Beyond Tomorrow.</h1>
-    <p>
-      Discover Artificial Intelligence, explore Space,
-      learn new skills and share your ideas.
-      <br>
-      AI, Space, Learning & Community — all in one place.
-    </p>
+    <div class="tag">WELCOME TO NEXORA 2.0</div>
+    <h1>Your Universe. Your Discovery.</h1>
+    <p>One platform. Infinite possibilities.</p>
   </div>
 
-  <h2>Explore NEXORA</h2>
-
   <div class="grid">
-    <div class="card" onclick="openPage('ai')">
+    <div class="card" onclick="showPage('ai')">
       <div class="icon">🤖</div>
-      <h3>AI Zone</h3>
-      <p>Understand Artificial Intelligence and its future.</p>
+      <h2>AI Zone</h2>
+      <p>Explore Artificial Intelligence and its impact.</p>
     </div>
 
-    <div class="card" onclick="openPage('space')">
-      <div class="icon">🚀</div>
-      <h3>Space Zone</h3>
-      <p>Explore planets, galaxies and the universe.</p>
+    <div class="card" onclick="showPage('space')">
+      <div class="icon">🌌</div>
+      <h2>Space Zone</h2>
+      <p>Discover planets, galaxies and the universe.</p>
     </div>
 
-    <div class="card" onclick="openPage('learning')">
+    <div class="card" onclick="showPage('learning')">
       <div class="icon">📚</div>
-      <h3>Learning Zone</h3>
+      <h2>Learning Zone</h2>
       <p>Learn science, coding and technology.</p>
     </div>
 
-    <div class="card" onclick="openPage('brain')">
+    <div class="card" onclick="showPage('brain')">
       <div class="icon">🧠</div>
-      <h3>Brain Zone</h3>
-      <p>Write ideas, track progress and challenges.</p>
+      <h2>Brain Zone</h2>
+      <p>Share ideas and track your progress.</p>
+    </div>
+
+    <div class="card" onclick="showPage('community')">
+      <div class="icon">🌍</div>
+      <h2>Community</h2>
+      <p>Explore the future of global collaboration.</p>
     </div>
   </div>
-
-  <div class="box" style="margin-top:25px;text-align:center">
-    <h3>Think Beyond Limits.</h3>
-    <p>Your curiosity can open the doors to tomorrow.</p>
-  </div>
 </section>
-
 
 <!-- AI ZONE -->
-<section id="ai" class="page">
-  <h1 class="page-title">🤖 AI Zone</h1>
-  <p class="subtitle">Understand Artificial Intelligence — simple English + Hindi.</p>
+<section id="ai" class="page hidden">
+  <div class="panel">
+    <div class="tag">ARTIFICIAL INTELLIGENCE</div>
+    <h1>🤖 AI Zone</h1>
 
-  <div class="box">
-    <h3>01 | What is AI?</h3>
-    <p>
-      Artificial Intelligence (AI) is a technology that helps
-      computers perform tasks that normally require human intelligence.
-    </p>
-    <p>
-      Hindi: AI ek aisi technology hai jo computers ko information
-      samajhne, patterns pehchanne aur useful answers dene mein help karti hai.
-    </p>
+    <h2>What is AI?</h2>
+    <p>Artificial Intelligence is technology that helps computers perform tasks that normally require human intelligence.</p>
+
+    <h2>How does AI work?</h2>
+    <p>AI systems learn patterns from data and use those patterns to generate predictions or responses.</p>
+
+    <h2>Uses of AI</h2>
+    <p>Healthcare research, education, translation, agriculture, transportation and scientific discovery.</p>
+
+    <h2>AI and Jobs</h2>
+    <p>AI can automate some tasks and create new opportunities. Learning new skills and adapting to technology is important.</p>
+
+    <h2>Risks and Misuse</h2>
+    <p>AI can produce incorrect information, affect privacy and spread misinformation. Always verify important information.</p>
+
+    <h2>Responsible AI</h2>
+    <p>Use AI carefully, protect personal information and never blindly trust generated answers.</p>
   </div>
-
-  <div class="box">
-    <h3>02 | How AI Works</h3>
-    <p>
-      AI systems learn patterns from data during training.
-      They use those patterns to make predictions or generate responses.
-    </p>
-    <ul>
-      <li>Data — information is collected.</li>
-      <li>Training — a model learns patterns from examples.</li>
-      <li>Prediction — the model produces an output.</li>
-      <li>Improvement — developers evaluate and improve the system.</li>
-    </ul>
-    <p>
-      Hindi: AI examples se patterns seekhta hai aur unke basis par
-      output generate karta hai.
-    </p>
-  </div>
-
-  <div class="box">
-    <h3>03 | Uses of AI</h3>
-    <ul>
-      <li>Education — learning support and explanations.</li>
-      <li>Healthcare — helping professionals analyze information.</li>
-      <li>Agriculture — crop and weather analysis.</li>
-      <li>Transport — navigation and traffic prediction.</li>
-      <li>Communication — translation and voice tools.</li>
-      <li>Science — helping researchers study complex data.</li>
-    </ul>
-  </div>
-
-  <div class="box">
-    <h3>04 | Benefits of AI</h3>
-    <ul>
-      <li>Can save time on certain tasks.</li>
-      <li>Can help people learn new topics.</li>
-      <li>Can analyze large amounts of information.</li>
-      <li>Can support research and creativity.</li>
-    </ul>
-  </div>
-
-  <div class="box">
-    <h3>05 | Risks and Misuse of AI</h3>
-    <ul>
-      <li>AI can sometimes provide incorrect information.</li>
-      <li>Personal data may be at risk if shared carelessly.</li>
-      <li>AI-generated misinformation can mislead people.</li>
-      <li>Overdependence can reduce independent thinking.</li>
-      <li>Some tasks and jobs may change because of automation.</li>
-    </ul>
-    <p>Hindi: AI useful hai, lekin ise responsibly use karna zaroori hai.</p>
-  </div>
-
-  <div class="box">
-    <h3>06 | AI and Future Jobs</h3>
-    <p>AI is changing many industries. New opportunities may grow in:</p>
-    <ul>
-      <li>AI and software development.</li>
-      <li>Data science and research.</li>
-      <li>Cybersecurity and digital safety.</li>
-      <li>Robotics and automation.</li>
-      <li>AI design and responsible technology.</li>
-    </ul>
-    <p>
-      AI may automate some tasks, but human creativity, communication,
-      judgment and problem-solving remain important.
-    </p>
-  </div>
-
-  <div class="box">
-    <h3>07 | Responsible AI Use</h3>
-    <ul>
-      <li>Verify important information.</li>
-      <li>Do not share passwords or private details.</li>
-      <li>Respect other people's work and privacy.</li>
-      <li>Use AI to support learning, not replace your thinking.</li>
-    </ul>
-  </div>
-
-  <button class="btn back" onclick="goHome()">← Back to Home</button>
 </section>
-
 
 <!-- SPACE ZONE -->
-<section id="space" class="page">
-  <h1 class="page-title">🚀 Space Zone</h1>
-  <p class="subtitle">Explore our Solar System and the wider universe.</p>
+<section id="space" class="page hidden">
+  <div class="panel">
+    <div class="tag">BEYOND OUR WORLD</div>
+    <h1>🌌 Space Zone</h1>
+    <h2>Our Solar System</h2>
 
-  <div class="box">
-    <h3>01 | What is Space?</h3>
-    <p>
-      Space is the vast region beyond Earth's atmosphere.
-      It contains stars, planets, moons, galaxies, gas and dust.
-    </p>
-    <p>
-      Hindi: Space ek bahut vishal area hai jahan planets,
-      stars aur galaxies maujood hain.
-    </p>
+    <div class="grid">
+      <div class="card">☿ Mercury<p>Closest planet to the Sun.</p></div>
+      <div class="card">♀ Venus<p>Our hottest planet.</p></div>
+      <div class="card">🌍 Earth<p>Our home planet.</p></div>
+      <div class="card">🔴 Mars<p>The Red Planet.</p></div>
+      <div class="card">🟠 Jupiter<p>The largest planet.</p></div>
+      <div class="card">🪐 Saturn<p>Famous for its rings.</p></div>
+      <div class="card">🔵 Uranus<p>An ice giant.</p></div>
+      <div class="card">🔵 Neptune<p>A distant ice giant.</p></div>
+    </div>
+
+    <h2>Explore More</h2>
+    <p>Galaxies, stars, black holes, space missions and discoveries are part of our learning journey.</p>
   </div>
-
-  <div class="box">
-    <h3>02 | Our Solar System</h3>
-    <p>
-      Our Solar System has the Sun at its centre and eight planets
-      that orbit around it.
-    </p>
-    <p><b>Planet order from the Sun:</b></p>
-    <p>☀️ Sun → Mercury → Venus → Earth → Mars → Jupiter → Saturn → Uranus → Neptune</p>
-  </div>
-
-  <div class="box">
-    <h3>03 | The Eight Planets</h3>
-
-    <details>
-      <summary>☿ Mercury</summary>
-      <p>The closest planet to the Sun. It has a rocky surface and almost no atmosphere.</p>
-    </details>
-
-    <details>
-      <summary>♀ Venus</summary>
-      <p>The hottest planet in our Solar System because of its thick atmosphere.</p>
-    </details>
-
-    <details>
-      <summary>🌍 Earth</summary>
-      <p>Our home planet. It has liquid water on its surface and supports known life.</p>
-    </details>
-
-    <details>
-      <summary>🔴 Mars</summary>
-      <p>Known as the Red Planet. Scientists study it to understand its past and possibility of ancient life.</p>
-    </details>
-
-    <details>
-      <summary>🟠 Jupiter</summary>
-      <p>The largest planet. It is a gas giant with a famous Great Red Spot.</p>
-    </details>
-
-    <details>
-      <summary>🪐 Saturn</summary>
-      <p>Famous for its beautiful ring system. It is also a gas giant.</p>
-    </details>
-
-    <details>
-      <summary>🔵 Uranus</summary>
-      <p>An ice giant that rotates with an extreme tilt.</p>
-    </details>
-
-    <details>
-      <summary>🔵 Neptune</summary>
-      <p>The farthest recognised planet from the Sun. It has very strong winds.</p>
-    </details>
-  </div>
-
-  <div class="box">
-    <h3>04 | What is a Galaxy?</h3>
-    <p>
-      A galaxy is a huge collection of stars, gas, dust and dark matter
-      held together by gravity.
-    </p>
-    <p>
-      Our Solar System is inside the Milky Way Galaxy.
-    </p>
-  </div>
-
-  <div class="box">
-    <h3>05 | Space Exploration</h3>
-    <ul>
-      <li>Satellites help with communication and weather forecasting.</li>
-      <li>Space telescopes observe distant objects.</li>
-      <li>Robotic missions explore planets and moons.</li>
-      <li>Space research helps us understand the universe.</li>
-    </ul>
-  </div>
-
-  <div class="box">
-    <h3>06 | Amazing Space Facts</h3>
-    <ul>
-      <li>Light from the Sun takes about 8 minutes 20 seconds to reach Earth.</li>
-      <li>Jupiter is the largest planet in our Solar System.</li>
-      <li>The Moon is Earth's natural satellite.</li>
-      <li>There are billions of galaxies in the observable universe.</li>
-    </ul>
-  </div>
-
-  <button class="btn back" onclick="goHome()">← Back to Home</button>
 </section>
-
 
 <!-- LEARNING ZONE -->
-<section id="learning" class="page">
-  <h1 class="page-title">📚 Learning Zone</h1>
-  <p class="subtitle">Start learning new skills, one step at a time.</p>
+<section id="learning" class="page hidden">
+  <div class="panel">
+    <div class="tag">KNOWLEDGE STARTS HERE</div>
+    <h1>📚 Learning Zone</h1>
 
-  <div class="box">
-    <h3>01 | AI Learning</h3>
-    <p>Start with the basics of Artificial Intelligence.</p>
-    <details>
-      <summary>Beginner lesson</summary>
-      <p>
-        Learn what AI is, how machine learning finds patterns,
-        where AI is used and why responsible use matters.
-      </p>
-    </details>
+    <div class="grid">
+      <div class="card"><h2>💻 Coding</h2><p>Start with HTML, CSS and JavaScript.</p></div>
+      <div class="card"><h2>🔬 Science</h2><p>Explore physics, chemistry and biology.</p></div>
+      <div class="card"><h2>🤖 AI Learning</h2><p>Understand AI concepts and applications.</p></div>
+      <div class="card"><h2>🚀 Technology</h2><p>Discover modern and future technologies.</p></div>
+    </div>
   </div>
-
-  <div class="box">
-    <h3>02 | Coding Learning</h3>
-    <p>Understand how websites and applications are built.</p>
-    <details>
-      <summary>HTML basics</summary>
-      <p>
-        HTML gives a webpage its structure.
-        Headings use h1 to h6, paragraphs use p,
-        and buttons use the button element.
-      </p>
-    </details>
-    <details>
-      <summary>CSS basics</summary>
-      <p>
-        CSS controls how a webpage looks:
-        colours, spacing, fonts, layouts and animations.
-      </p>
-    </details>
-    <details>
-      <summary>JavaScript basics</summary>
-      <p>
-        JavaScript adds behaviour to websites,
-        such as button clicks, navigation and interactive features.
-      </p>
-    </details>
-  </div>
-
-  <div class="box">
-    <h3>03 | Science Learning</h3>
-    <details>
-      <summary>What is Physics?</summary>
-      <p>Physics studies matter, energy, motion and the forces of nature.</p>
-    </details>
-    <details>
-      <summary>What is Chemistry?</summary>
-      <p>Chemistry studies substances, their properties and how they change.</p>
-    </details>
-    <details>
-      <summary>What is Biology?</summary>
-      <p>Biology studies living organisms and life processes.</p>
-    </details>
-  </div>
-
-  <div class="box">
-    <h3>04 | Space Learning</h3>
-    <p>
-      Learn about planets, stars, galaxies, satellites,
-      space missions and astronomy.
-    </p>
-  </div>
-
-  <div class="box">
-    <h3>05 | Learning Tip</h3>
-    <p>
-      Learn one concept, practise it, explain it in your own words
-      and revise it later. Small consistent steps build strong skills.
-    </p>
-  </div>
-
-  <button class="btn back" onclick="goHome()">← Back to Home</button>
 </section>
 
-
 <!-- BRAIN ZONE -->
-<section id="brain" class="page">
-  <h1 class="page-title">🧠 Brain Zone</h1>
-  <p class="subtitle">A small space for your ideas, progress and challenges.</p>
+<section id="brain" class="page hidden">
+  <div class="panel">
+    <div class="tag">THINK • CREATE • GROW</div>
+    <h1>🧠 Brain Zone</h1>
+    <h2>Ideas Board</h2>
+    <p>Record your ideas, progress and challenges.</p>
 
-  <div class="note">
-    Demo notice: Your entries are saved only on this device/browser.
-    They are NOT shared with other NEXORA users yet.
-    Do not enter passwords, phone numbers or private information.
-  </div>
-
-  <div class="box">
-    <h3>Share an Idea</h3>
-    <label for="ideaType">Choose a category</label>
     <select id="ideaType">
       <option>New Idea</option>
       <option>My Progress</option>
       <option>My Challenge</option>
     </select>
 
-    <label for="ideaText">Write your idea</label>
-    <textarea id="ideaText" maxlength="500"
-      placeholder="Write your thoughts here..."></textarea>
+    <textarea id="ideaText" placeholder="Write your idea or progress..."></textarea>
+    <button onclick="addIdea()">Save Entry</button>
 
-    <button class="btn" onclick="addIdea()">+ Save Idea</button>
-  </div>
-
-  <div class="box">
-    <h3>My Idea Board</h3>
-    <div id="ideaList">
-      <p>No ideas saved yet. Start by writing your first idea!</p>
+    <div class="notice">
+      Your entries are stored only on this device for now.
+      They are not shared with other users.
     </div>
-  </div>
 
-  <button class="btn back" onclick="goHome()">← Back to Home</button>
+    <div id="ideaList"></div>
+  </div>
 </section>
 
+<!-- COMMUNITY -->
+<section id="community" class="page hidden">
+  <div class="panel">
+    <div class="tag">CONNECT • SHARE • DISCOVER</div>
+    <h1>🌍 Community</h1>
+
+    <p>A place designed for people to share ideas, projects, learning progress and challenges.</p>
+
+    <div class="notice">
+      Community is currently a preview. Real user accounts, shared posts, comments and messaging require a secure backend.
+    </div>
+
+    <h2>Coming to NEXORA</h2>
+    <p>• Share projects</p>
+    <p>• Discuss new ideas</p>
+    <p>• Celebrate learning progress</p>
+    <p>• Connect with learners worldwide</p>
+  </div>
+</section>
 
 <!-- SETTINGS -->
-<section id="settings" class="page">
-  <h1 class="page-title">⚙️ Settings</h1>
-  <p class="subtitle">Make NEXORA feel right for you.</p>
+<section id="settings" class="page hidden">
+  <div class="panel">
+    <div class="tag">PERSONALIZE NEXORA</div>
+    <h1>⚙ Settings</h1>
 
-  <div class="box">
-    <h3>🎨 Choose Your Theme</h3>
-    <p>Select the appearance you prefer.</p>
-
-    <label for="themeChoice">App Theme</label>
-    <select id="themeChoice" onchange="changeTheme(this.value)">
-      <option value="dark">🌌 Dark Mode — NEXORA Original</option>
-      <option value="light">☀️ Light Mode — Default</option>
-      <option value="system">📱 System Default — Phone Theme</option>
+    <h2>Appearance</h2>
+    <select id="theme" onchange="changeTheme(this.value)">
+      <option value="dark">Dark Theme</option>
+      <option value="light">Light Theme</option>
+      <option value="system">System Default</option>
     </select>
 
-    <p class="small">
-      Your selected theme is saved automatically on this device.
-    </p>
-  </div>
+    <h2>Language</h2>
+    <select id="settingsLanguage" onchange="changeLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+    </select>
 
-  <div class="box">
-    <h3>About NEXORA</h3>
-    <p><b>Explore Beyond Tomorrow.</b></p>
-    <p>
-      A learning and discovery platform for AI, Space,
-      Technology and Community.
-    </p>
-    <p class="small">NEXORA 2.0 • Early Demo</p>
-  </div>
+    <h2>Sound</h2>
+    <button class="secondary" id="soundButton" onclick="toggleSound()">Sound: OFF</button>
 
-  <button class="btn back" onclick="goHome()">← Back to Home</button>
+    <h2>Profile</h2>
+    <input id="nickname" placeholder="Choose a display nickname">
+    <button onclick="saveNickname()">Save Nickname</button>
+
+    <h2>About</h2>
+    <p>NEXORA — Explore Beyond Tomorrow.</p>
+    <p>Version 2.0 Preview</p>
+  </div>
 </section>
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <button class="secondary" onclick="showPage('home')">⌂ Home</button>
+  <button class="secondary" onclick="showPage('ai')">AI</button>
+  <button class="secondary" onclick="showPage('space')">Space</button>
+  <button class="secondary" onclick="showPage('learning')">Learning</button>
+  <button class="secondary" onclick="showPage('brain')">Brain</button>
+  <button class="secondary" onclick="showPage('community')">Community</button>
+</div>
+
+<button class="secondary" onclick="goBack()">← Back</button>
 
 </main>
 
 <footer>
-  NEXORA © 2026<br>
-  Explore Beyond Tomorrow.
+  NEXORA © 2026 · EXPLORE BEYOND TOMORROW
 </footer>
-
+</div>
 
 <script>
-function openPage(id) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
+const pages = document.querySelectorAll(".page");
+let currentPage = "welcome";
+let previousPage = "welcome";
+let soundEnabled = false;
 
-  const selected = document.getElementById(id);
-  if (selected) {
-    selected.classList.add('active');
-    window.scrollTo(0,0);
-  }
+function showPage(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  if (currentPage !== id) previousPage = currentPage;
+
+  pages.forEach(p => p.classList.add("hidden"));
+  target.classList.remove("hidden");
+
+  currentPage = id;
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function goHome() {
-  openPage('home');
-}
-
-
-// THEME SYSTEM
-
-function applyTheme(theme) {
-  const body = document.body;
-
-  if (theme === 'system') {
-    body.classList.toggle(
-      'light',
-      window.matchMedia &&
-      window.matchMedia('(prefers-color-scheme: light)').matches
-    );
+function goBack() {
+  if (["ai","space","learning","brain","community","settings"].includes(currentPage)) {
+    showPage("home");
+  } else if (currentPage === "login") {
+    showPage("setup");
+  } else if (currentPage === "setup") {
+    showPage("welcome");
   } else {
-    body.classList.toggle('light', theme === 'light');
-  }
-
-  const choice = document.getElementById('themeChoice');
-  if (choice) choice.value = theme;
-}
-
-function changeTheme(theme) {
-  localStorage.setItem('nexoraTheme', theme);
-  applyTheme(theme);
-}
-
-const savedTheme = localStorage.getItem('nexoraTheme') || 'dark';
-applyTheme(savedTheme);
-
-if (window.matchMedia) {
-  const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
-
-  if (systemTheme.addEventListener) {
-    systemTheme.addEventListener('change', () => {
-      if (localStorage.getItem('nexoraTheme') === 'system') {
-        applyTheme('system');
-      }
-    });
+    showPage("home");
   }
 }
 
+function saveSetup() {
+  const country = document.getElementById("country").value.trim();
+  const language = document.getElementById("language").value;
 
-// BRAIN ZONE LOCAL DEMO
-
-function getIdeas() {
-  try {
-    return JSON.parse(localStorage.getItem('nexoraIdeas') || '[]');
-  } catch (error) {
-    return [];
+  if (!country) {
+    alert("Please enter your country.");
+    return;
   }
+
+  localStorage.setItem("nexoraCountry",country);
+  localStorage.setItem("nexoraLanguage",language);
+
+  document.getElementById("settingsLanguage").value = language;
+
+  showPage("login");
 }
 
-function saveIdeas(ideas) {
-  localStorage.setItem('nexoraIdeas', JSON.stringify(ideas));
+function demoLogin() {
+  alert("Real Google and Mobile login will be enabled after secure backend integration. You can explore as a guest now.");
+}
+
+function enterGuest() {
+  localStorage.setItem("nexoraStarted","yes");
+  showPage("home");
+}
+
+function changeTheme(value) {
+  localStorage.setItem("nexoraTheme",value);
+  applyTheme(value);
+}
+
+function applyTheme(value) {
+  const light = value === "light" ||
+    (value === "system" &&
+    window.matchMedia("(prefers-color-scheme: light)").matches);
+
+  document.body.classList.toggle("light",light);
+  document.getElementById("theme").value = value;
+}
+
+function changeLanguage(value) {
+  localStorage.setItem("nexoraLanguage",value);
+
+  alert(
+    value === "hi"
+    ? "भाषा हिन्दी चुनी गई है। अधिक सामग्री का अनुवाद आगे जोड़ा जाएगा।"
+    : "English selected. More translated content will be added."
+  );
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+
+  document.getElementById("soundButton").textContent =
+    "Sound: " + (soundEnabled ? "ON" : "OFF");
+
+  localStorage.setItem("nexoraSound",soundEnabled ? "on" : "off");
+
+  if (soundEnabled) {
+    try {
+      const audio = new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      gain.gain.value = 0.025;
+      oscillator.frequency.value = 520;
+      oscillator.start();
+      oscillator.stop(audio.currentTime + 0.08);
+    } catch(e) {}
+  }
 }
 
 function addIdea() {
-  const type = document.getElementById('ideaType').value;
-  const input = document.getElementById('ideaText');
-  const text = input.value.trim();
+  const text = document.getElementById("ideaText").value.trim();
+  const type = document.getElementById("ideaType").value;
 
   if (!text) {
-    alert('Please write something first.');
+    alert("Please write something first.");
     return;
   }
 
-  const ideas = getIdeas();
+  const entries = JSON.parse(localStorage.getItem("nexoraIdeas") || "[]");
 
-  ideas.unshift({
-    id: Date.now(),
-    type: type,
-    text: text,
-    date: new Date().toLocaleDateString()
+  entries.unshift({
+    type,
+    text,
+    date:new Date().toLocaleDateString()
   });
 
-  saveIdeas(ideas);
-  input.value = '';
-  showIdeas();
+  localStorage.setItem("nexoraIdeas",JSON.stringify(entries));
+  document.getElementById("ideaText").value = "";
+
+  renderIdeas();
 }
 
-function deleteIdea(id) {
-  if (!confirm('Delete this saved idea?')) return;
+function renderIdeas() {
+  const entries = JSON.parse(localStorage.getItem("nexoraIdeas") || "[]");
+  const list = document.getElementById("ideaList");
 
-  const ideas = getIdeas().filter(idea => idea.id !== id);
-  saveIdeas(ideas);
-  showIdeas();
+  list.innerHTML = "";
+
+  entries.forEach((entry,index) => {
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const title = document.createElement("strong");
+    title.textContent = entry.type + " · " + entry.date;
+
+    const content = document.createElement("p");
+    content.textContent = entry.text;
+
+    const del = document.createElement("button");
+    del.className = "secondary";
+    del.textContent = "Delete";
+
+    del.onclick = () => {
+      const updated = JSON.parse(localStorage.getItem("nexoraIdeas") || "[]");
+      updated.splice(index,1);
+      localStorage.setItem("nexoraIdeas",JSON.stringify(updated));
+      renderIdeas();
+    };
+
+    div.append(title,content,del);
+    list.appendChild(div);
+  });
 }
 
-function showIdeas() {
-  const list = document.getElementById('ideaList');
-  const ideas = getIdeas();
+function saveNickname() {
+  const name = document.getElementById("nickname").value.trim();
 
-  if (ideas.length === 0) {
-    list.innerHTML = '<p>No ideas saved yet. Start by writing your first idea!</p>';
+  if (!name) {
+    alert("Enter a nickname first.");
     return;
   }
 
-  list.innerHTML = '';
-
-  ideas.forEach(idea => {
-    const item = document.createElement('div');
-    item.className = 'idea';
-
-    const heading = document.createElement('strong');
-    heading.textContent = idea.type;
-
-    const date = document.createElement('div');
-    date.className = 'small';
-    date.textContent = idea.date;
-
-    const paragraph = document.createElement('p');
-    paragraph.textContent = idea.text;
-
-    const button = document.createElement('button');
-    button.className = 'btn';
-    button.textContent = 'Delete';
-    button.onclick = () => deleteIdea(idea.id);
-
-    item.append(heading, date, paragraph, button);
-    list.appendChild(item);
-  });
+  localStorage.setItem("nexoraNickname",name);
+  alert("Nickname saved on this device.");
 }
 
-showIdeas();
+function initialize() {
+  applyTheme(localStorage.getItem("nexoraTheme") || "dark");
+
+  document.getElementById("settingsLanguage").value =
+    localStorage.getItem("nexoraLanguage") || "en";
+
+  document.getElementById("nickname").value =
+    localStorage.getItem("nexoraNickname") || "";
+
+  soundEnabled = localStorage.getItem("nexoraSound") === "on";
+
+  document.getElementById("soundButton").textContent =
+    "Sound: " + (soundEnabled ? "ON" : "OFF");
+
+  renderIdeas();
+
+  setTimeout(() => {
+    document.getElementById("splash").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+
+    if (localStorage.getItem("nexoraStarted") === "yes") {
+      showPage("home");
+    } else {
+      showPage("welcome");
+    }
+  },1800);
+}
+
+initialize();
 </script>
 
 </body>
-</html>
+      </html>
