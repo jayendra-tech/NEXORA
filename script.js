@@ -1,11 +1,11 @@
-/* ==========================================
-   NEXORA — Explore Beyond Tomorrow
-   Main Application Script
-========================================== */
+/* =====================================
+   NEXORA 2.1
+   Explore Beyond Tomorrow
+===================================== */
 
-const $ = (id) => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const STORAGE = {
+const KEY = {
   country: "nexora_country",
   language: "nexora_language",
   theme: "nexora_theme",
@@ -15,62 +15,61 @@ const STORAGE = {
   ideas: "nexora_ideas"
 };
 
-let currentGame = null;
-let gameTimer = null;
-let gameScore = 0;
 let memorySequence = [];
 let memoryInput = [];
 let memoryLevel = 0;
+let logicIndex = 0;
+let quizIndex = 0;
+let wordIndex = 0;
 
-/* ---------- PAGE NAVIGATION ---------- */
+/* ---------- NAVIGATION ---------- */
 
-function showPage(pageId) {
+function showPage(id) {
+  const app = $("app");
+
+  // IMPORTANT: Make the complete app visible
+  if (app) app.classList.remove("hidden");
+
   document.querySelectorAll(".page").forEach(page => {
     page.classList.add("hidden");
   });
 
-  const selectedPage = $(pageId);
+  const page = $(id);
 
-  if (selectedPage) {
-    selectedPage.classList.remove("hidden");
-  } else {
-    console.warn("Page not found:", pageId);
+  if (!page) {
+    console.error("Page not found:", id);
     return;
   }
 
-  const simplePages = ["welcome", "setup", "login"];
-  const isSimple = simplePages.includes(pageId);
+  page.classList.remove("hidden");
 
-  if ($("header")) {
-    $("header").classList.toggle("hidden", isSimple);
-  }
+  const simple = ["welcome", "setup", "login"].includes(id);
+
+  $("header")?.classList.toggle("hidden", simple);
+  $("footer")?.classList.toggle("hidden", simple);
 
   document.querySelectorAll(".bottom-nav").forEach(nav => {
-    nav.classList.toggle("hidden", isSimple);
+    nav.classList.toggle("hidden", simple);
   });
 
-  if ($("footer")) {
-    $("footer").classList.toggle("hidden", isSimple);
-  }
+  if (id === "home") updateGreeting();
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
-  if (pageId === "home") updateGreeting();
+  window.scrollTo(0, 0);
 }
 
 /* ---------- SETUP ---------- */
 
 function saveSetup() {
-  const country = $("country")?.value;
-  const language = $("language")?.value || "English";
+  const country = $("country")?.value.trim();
+  const language = $("language")?.value || "en";
 
   if (!country) {
-    alert("Please select your country first.");
+    alert("Please select your country.");
     return;
   }
 
-  localStorage.setItem(STORAGE.country, country);
-  localStorage.setItem(STORAGE.language, language);
+  localStorage.setItem(KEY.country, country);
+  localStorage.setItem(KEY.language, language);
 
   if ($("settings-language")) {
     $("settings-language").value = language;
@@ -81,42 +80,40 @@ function saveSetup() {
 
 function showAuthNotice() {
   alert(
-    "Google Login and Mobile OTP are not connected yet.\n\n" +
-    "For now, you can continue using Guest Access."
+    "Google Login and Mobile OTP are not connected yet. " +
+    "Please use Guest Access for this preview."
   );
 }
 
-/* ---------- GUEST ACCESS ---------- */
+/* ---------- GUEST ---------- */
 
 function enterGuest() {
-  localStorage.setItem(STORAGE.session, "guest");
+  localStorage.setItem(KEY.session, "guest");
 
   showPage("home");
-  updateGreeting();
   renderIdeas();
+  updateGreeting();
 
-  if (localStorage.getItem(STORAGE.sound) !== "off") {
-    setTimeout(playWelcome, 500);
+  if (localStorage.getItem(KEY.sound) !== "off") {
+    setTimeout(playWelcome, 600);
   }
 }
 
 function logout() {
-  localStorage.removeItem(STORAGE.session);
+  localStorage.removeItem(KEY.session);
 
-  if (localStorage.getItem(STORAGE.country)) {
-    showPage("login");
-  } else {
-    showPage("welcome");
-  }
+  showPage(
+    localStorage.getItem(KEY.country) ? "login" : "welcome"
+  );
 }
 
 /* ---------- GREETING ---------- */
 
 function updateGreeting() {
-  const nickname = localStorage.getItem(STORAGE.nickname) || "Explorer";
+  const name = localStorage.getItem(KEY.nickname) || "Explorer";
 
   if ($("home-greeting")) {
-    $("home-greeting").textContent = "Welcome, " + nickname + "!";
+    $("home-greeting").textContent = "Welcome, " + name + "!";
   }
 }
 
@@ -124,120 +121,97 @@ function updateGreeting() {
 
 function saveNickname() {
   const input = $("nickname");
+  const name = input?.value.trim();
 
-  if (!input) return;
-
-  const nickname = input.value.trim();
-
-  if (!nickname) {
-    alert("Please enter a nickname.");
+  if (!name) {
+    alert("Enter a nickname first.");
     return;
   }
 
-  localStorage.setItem(STORAGE.nickname, nickname);
+  localStorage.setItem(KEY.nickname, name);
 
   if ($("profile-message")) {
-    $("profile-message").textContent = "Profile updated successfully!";
+    $("profile-message").textContent = "Profile saved successfully!";
   }
 
   updateGreeting();
 }
 
-/* ---------- THEME SETTINGS ---------- */
+/* ---------- THEME ---------- */
 
-function changeTheme() {
-  const selector = $("theme");
+function changeTheme(value) {
+  const theme = value || $("theme")?.value || "dark";
 
-  if (!selector) return;
+  localStorage.setItem(KEY.theme, theme);
 
-  const theme = selector.value;
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches);
 
-  localStorage.setItem(STORAGE.theme, theme);
-  applyTheme(theme);
+  document.body.classList.toggle("light", !dark);
 }
 
-function applyTheme(theme) {
-  const prefersDark = window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches;
+/* ---------- LANGUAGE ---------- */
 
-  const isDark = theme === "dark" ||
-    (theme === "system" && prefersDark);
+function changeLanguage(value) {
+  const language = value || $("settings-language")?.value || "en";
 
-  document.body.classList.toggle("light-theme", !isDark);
+  localStorage.setItem(KEY.language, language);
+
+  alert("Language preference saved. Full translations are coming later.");
 }
 
-function changeLanguage() {
-  const selector = $("settings-language");
-
-  if (!selector) return;
-
-  localStorage.setItem(STORAGE.language, selector.value);
-
-  alert(
-    "Language preference saved. " +
-    "Full translation support will be added in a future update."
-  );
-}
-
-/* ---------- SOUND ---------- */
+/* ---------- VOICE ---------- */
 
 function toggleSound() {
-  const button = $("sound-toggle");
+  const old = localStorage.getItem(KEY.sound) !== "off";
+  const next = old ? "off" : "on";
 
-  const currentlyOn =
-    localStorage.getItem(STORAGE.sound) !== "off";
+  localStorage.setItem(KEY.sound, next);
 
-  const newValue = currentlyOn ? "off" : "on";
-
-  localStorage.setItem(STORAGE.sound, newValue);
-
-  if (button) {
-    button.textContent = newValue === "on" ? "On" : "Off";
+  if ($("sound-toggle")) {
+    $("sound-toggle").textContent =
+      next === "on" ? "Welcome Voice: ON" : "Welcome Voice: OFF";
   }
 }
 
 function playWelcome() {
-  if (localStorage.getItem(STORAGE.sound) === "off") return;
+  if (localStorage.getItem(KEY.sound) === "off") return;
+  if (!("speechSynthesis" in window)) return;
 
-  if (!("speechSynthesis" in window)) {
-    console.log("Speech synthesis is not supported.");
-    return;
-  }
+  speechSynthesis.cancel();
 
-  window.speechSynthesis.cancel();
+  const language = localStorage.getItem(KEY.language) || "en";
 
-  const language =
-    localStorage.getItem(STORAGE.language) || "English";
-
-  const message = language === "Hindi"
+  const message = language === "hi"
     ? "नेक्सोरा में आपका स्वागत है। भविष्य की खोज करें।"
     : "Welcome to NEXORA. Explore Beyond Tomorrow.";
 
   const speech = new SpeechSynthesisUtterance(message);
 
-  speech.lang = language === "Hindi" ? "hi-IN" : "en-US";
+  speech.lang = language === "hi" ? "hi-IN" : "en-US";
   speech.rate = 0.9;
-  speech.pitch = 1;
 
-  window.speechSynthesis.speak(speech);
+  speechSynthesis.speak(speech);
 }
 
 /* ---------- IDEAS BOARD ---------- */
 
 function getIdeas() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE.ideas)) || [];
+    return JSON.parse(localStorage.getItem(KEY.ideas)) || [];
   } catch {
     return [];
   }
 }
 
 function addIdea() {
-  const type = $("idea-type");
   const input = $("idea-text");
+  const type = $("idea-type");
 
-  if (!input || !input.value.trim()) {
-    alert("Please write your idea first.");
+  if (!input?.value.trim()) {
+    alert("Write your idea first.");
     return;
   }
 
@@ -245,12 +219,12 @@ function addIdea() {
 
   ideas.unshift({
     id: Date.now(),
-    type: type ? type.value : "General",
+    type: type?.value || "New Idea",
     text: input.value.trim(),
     date: new Date().toLocaleDateString()
   });
 
-  localStorage.setItem(STORAGE.ideas, JSON.stringify(ideas));
+  localStorage.setItem(KEY.ideas, JSON.stringify(ideas));
 
   input.value = "";
   renderIdeas();
@@ -258,17 +232,16 @@ function addIdea() {
 
 function renderIdeas() {
   const list = $("idea-list");
-
   if (!list) return;
 
   list.replaceChildren();
 
   const ideas = getIdeas();
 
-  if (ideas.length === 0) {
-    const empty = document.createElement("p");
-    empty.textContent = "No ideas yet. Share your first idea!";
-    list.appendChild(empty);
+  if (!ideas.length) {
+    const p = document.createElement("p");
+    p.textContent = "No ideas yet. Share your first idea!";
+    list.appendChild(p);
     return;
   }
 
@@ -276,194 +249,114 @@ function renderIdeas() {
     const card = document.createElement("div");
     card.className = "panel";
 
-    const heading = document.createElement("h3");
-    heading.textContent = idea.type;
+    const title = document.createElement("h3");
+    title.textContent = idea.type;
 
-    const content = document.createElement("p");
-    content.textContent = idea.text;
+    const text = document.createElement("p");
+    text.textContent = idea.text;
 
     const date = document.createElement("small");
     date.textContent = idea.date;
 
-    const remove = document.createElement("button");
-    remove.textContent = "Delete";
-    remove.addEventListener("click", () => deleteIdea(idea.id));
+    const button = document.createElement("button");
+    button.textContent = "Delete";
 
-    card.append(heading, content, date, remove);
+    button.addEventListener("click", () => {
+      const updated = getIdeas().filter(item => item.id !== idea.id);
+      localStorage.setItem(KEY.ideas, JSON.stringify(updated));
+      renderIdeas();
+    });
+
+    card.append(title, text, date, button);
     list.appendChild(card);
   });
 }
 
-function deleteIdea(id) {
-  const updated = getIdeas().filter(idea => idea.id !== id);
+/* ---------- GAME HELPERS ---------- */
 
-  localStorage.setItem(STORAGE.ideas, JSON.stringify(updated));
-  renderIdeas();
-}
+function startGame(name) {
+  const area = $("game-area");
+  if (!area) return;
 
-/* ---------- GAME SYSTEM ---------- */
+  area.classList.remove("hidden");
 
-function clearGameTimer() {
-  if (gameTimer) {
-    clearInterval(gameTimer);
-    gameTimer = null;
-  }
-}
+  $("game-title").textContent = name;
+  $("game-feedback").textContent = "";
+  $("game-choices").replaceChildren();
 
-function startGame(gameName) {
-  clearGameTimer();
+  if (name === "memory") startMemory();
+  if (name === "logic") startLogic();
+  if (name === "number") startNumber();
+  if (name === "quiz") startQuiz();
+  if (name === "word") startWord();
 
-  currentGame = gameName;
-  gameScore = 0;
-  memoryLevel = 0;
-  memorySequence = [];
-  memoryInput = [];
-
-  if ($("game-title")) {
-    $("game-title").textContent = gameName;
-  }
-
-  if ($("game-feedback")) {
-    $("game-feedback").textContent = "";
-  }
-
-  if ($("game-choices")) {
-    $("game-choices").replaceChildren();
-  }
-
-  if ($("game-area")) {
-    $("game-area").classList.remove("hidden");
-  }
-
-  if ($("game-question")) {
-    $("game-question").textContent = "";
-  }
-
-  switch (gameName) {
-    case "Memory Game":
-      startMemoryGame();
-      break;
-
-    case "Logic Puzzles":
-      startLogicGame();
-      break;
-
-    case "Number Challenge":
-      startNumberGame();
-      break;
-
-    case "Quiz Challenge":
-      startQuizGame();
-      break;
-
-    case "Word Puzzle":
-      startWordGame();
-      break;
-
-    default:
-      showFeedback("Game coming soon!");
-  }
+  area.scrollIntoView({ behavior: "smooth" });
 }
 
 function closeGame() {
-  clearGameTimer();
-
-  if ($("game-area")) {
-    $("game-area").classList.add("hidden");
-  }
-
-  currentGame = null;
+  $("game-area")?.classList.add("hidden");
 }
 
-/* ---------- GAME HELPERS ---------- */
-
-function showQuestion(question) {
-  if ($("game-question")) {
-    $("game-question").textContent = question;
-  }
+function question(text) {
+  $("game-question").textContent = text;
 }
 
-function showFeedback(message) {
-  if ($("game-feedback")) {
-    $("game-feedback").textContent = message;
-  }
+function feedback(text) {
+  $("game-feedback").textContent = text;
 }
 
-function addChoice(label, callback) {
-  const container = $("game-choices");
-
-  if (!container) return;
-
+function choice(text, action) {
   const button = document.createElement("button");
-  button.textContent = label;
-  button.addEventListener("click", callback);
+  button.className = "secondary game-option";
+  button.textContent = text;
+  button.addEventListener("click", action);
 
-  container.appendChild(button);
+  $("game-choices").appendChild(button);
 }
 
 /* ---------- MEMORY GAME ---------- */
 
-function startMemoryGame() {
+function startMemory() {
   memorySequence = [];
   memoryLevel = 0;
-
-  nextMemoryLevel();
+  nextMemory();
 }
 
-function nextMemoryLevel() {
+function nextMemory() {
   memoryLevel++;
   memoryInput = [];
 
-  const number = Math.floor(Math.random() * 9) + 1;
-  memorySequence.push(number);
+  memorySequence.push(Math.floor(Math.random() * 9) + 1);
 
-  showQuestion(
-    "Level " + memoryLevel +
-    ": Remember this sequence: " +
-    memorySequence.join(" - ")
-  );
+  question("Level " + memoryLevel + ": Remember: " +
+    memorySequence.join(" - "));
 
-  showFeedback("Remember the sequence, then enter it.");
+  feedback("Remember the sequence, then tap I Remember.");
 
-  const container = $("game-choices");
+  $("game-choices").replaceChildren();
 
-  if (!container) return;
-
-  container.replaceChildren();
-
-  const startButton = document.createElement("button");
-  startButton.textContent = "I Remember!";
-  startButton.addEventListener("click", showMemoryOptions);
-
-  container.appendChild(startButton);
+  choice("I Remember!", showMemoryButtons);
 }
 
-function showMemoryOptions() {
-  const container = $("game-choices");
+function showMemoryButtons() {
+  question("Repeat the sequence in the correct order.");
+  $("game-choices").replaceChildren();
 
-  if (!container) return;
+  for (let n = 1; n <= 9; n++) {
+    choice(String(n), () => {
+      const position = memoryInput.length;
 
-  container.replaceChildren();
-
-  showQuestion("Repeat the sequence in the correct order.");
-
-  for (let i = 1; i <= 9; i++) {
-    addChoice(String(i), () => {
-      memoryInput.push(i);
-
-      const position = memoryInput.length - 1;
-
-      if (memoryInput[position] !== memorySequence[position]) {
-        showFeedback("Not quite! Try again.");
-        memoryLevel = 0;
-        memorySequence = [];
-        setTimeout(startMemoryGame, 1000);
+      if (n !== memorySequence[position]) {
+        feedback("Incorrect! Restarting...");
+        setTimeout(startMemory, 1000);
         return;
       }
 
+      memoryInput.push(n);
+
       if (memoryInput.length === memorySequence.length) {
-        showFeedback("Correct! Moving to next level.");
-        setTimeout(nextMemoryLevel, 900);
+        feedback("Correct! Next level.");
+        setTimeout(nextMemory, 900);
       }
     });
   }
@@ -472,54 +365,35 @@ function showMemoryOptions() {
 /* ---------- LOGIC PUZZLES ---------- */
 
 const logicQuestions = [
-  {
-    question: "What comes next? 2, 4, 6, 8, ?",
-    answer: "10",
-    choices: ["9", "10", "12"]
-  },
-  {
-    question: "What comes next? 5, 10, 15, 20, ?",
-    answer: "25",
-    choices: ["22", "25", "30"]
-  },
-  {
-    question: "Which one is different?",
-    answer: "Apple",
-    choices: ["Carrot", "Potato", "Apple"]
-  }
+  ["2, 4, 6, 8, ?", "10", ["9", "10", "12"]],
+  ["5, 10, 15, 20, ?", "25", ["22", "25", "30"]],
+  ["Which is different?", "Apple", ["Carrot", "Potato", "Apple"]]
 ];
 
-let logicIndex = 0;
-
-function startLogicGame() {
+function startLogic() {
   logicIndex = 0;
-  showLogicQuestion();
+  showLogic();
 }
 
-function showLogicQuestion() {
+function showLogic() {
   if (logicIndex >= logicQuestions.length) {
-    showQuestion("Puzzle completed!");
-    showFeedback("Great logical thinking!");
+    question("Puzzle completed!");
+    feedback("Great logical thinking!");
     return;
   }
 
   const q = logicQuestions[logicIndex];
+  question(q[0]);
+  $("game-choices").replaceChildren();
 
-  showQuestion(q.question);
-
-  const container = $("game-choices");
-  if (!container) return;
-
-  container.replaceChildren();
-
-  q.choices.forEach(choice => {
-    addChoice(choice, () => {
-      if (choice === q.answer) {
+  q[2].forEach(answer => {
+    choice(answer, () => {
+      if (answer === q[1]) {
         logicIndex++;
-        showFeedback("Correct!");
-        setTimeout(showLogicQuestion, 700);
+        feedback("Correct!");
+        setTimeout(showLogic, 700);
       } else {
-        showFeedback("Try again!");
+        feedback("Try again!");
       }
     });
   });
@@ -527,91 +401,64 @@ function showLogicQuestion() {
 
 /* ---------- NUMBER CHALLENGE ---------- */
 
-let numberAnswer = 0;
-
-function startNumberGame() {
+function startNumber() {
   const a = Math.floor(Math.random() * 20) + 1;
   const b = Math.floor(Math.random() * 20) + 1;
+  const answer = a + b;
 
-  numberAnswer = a + b;
+  question("Solve: " + a + " + " + b);
+  $("game-choices").replaceChildren();
 
-  showQuestion("Solve: " + a + " + " + b);
-
-  const container = $("game-choices");
-  if (!container) return;
-
-  container.replaceChildren();
-
-  [numberAnswer, numberAnswer + 2, numberAnswer - 2]
+  [answer, answer + 2, answer - 2]
     .sort(() => Math.random() - 0.5)
-    .forEach(answer => {
-      addChoice(String(answer), () => {
-        if (answer === numberAnswer) {
-          showFeedback("Excellent! Correct answer.");
-          setTimeout(startNumberGame, 1200);
+    .forEach(option => {
+      choice(String(option), () => {
+        if (option === answer) {
+          feedback("Excellent! Correct answer.");
+          setTimeout(startNumber, 1000);
         } else {
-          showFeedback("Not correct. Try again!");
+          feedback("Try again!");
         }
       });
     });
 }
 
-/* ---------- QUIZ CHALLENGE ---------- */
+/* ---------- QUIZ ---------- */
 
-const quizQuestions = [
-  {
-    q: "Which planet is known as the Red Planet?",
-    a: "Mars",
-    c: ["Earth", "Mars", "Venus"]
-  },
-  {
-    q: "What does AI stand for?",
-    a: "Artificial Intelligence",
-    c: ["Automatic Internet", "Artificial Intelligence", "Advanced Information"]
-  },
-  {
-    q: "Which is the largest planet?",
-    a: "Jupiter",
-    c: ["Mars", "Earth", "Jupiter"]
-  },
-  {
-    q: "Which gas do plants absorb?",
-    a: "Carbon Dioxide",
-    c: ["Oxygen", "Carbon Dioxide", "Nitrogen"]
-  }
+const quiz = [
+  ["Which planet is the Red Planet?", "Mars", ["Earth", "Mars", "Venus"]],
+  ["What does AI stand for?", "Artificial Intelligence",
+    ["Automatic Internet", "Artificial Intelligence", "Advanced Information"]],
+  ["Largest planet?", "Jupiter", ["Mars", "Earth", "Jupiter"]],
+  ["Which gas do plants absorb?", "Carbon Dioxide",
+    ["Oxygen", "Carbon Dioxide", "Nitrogen"]]
 ];
 
-let quizIndex = 0;
-
-function startQuizGame() {
+function startQuiz() {
   quizIndex = 0;
-  showQuizQuestion();
+  showQuiz();
 }
 
-function showQuizQuestion() {
-  if (quizIndex >= quizQuestions.length) {
-    showQuestion("Quiz completed!");
-    showFeedback("Congratulations! You completed the quiz.");
+function showQuiz() {
+  if (quizIndex >= quiz.length) {
+    question("Quiz completed!");
+    feedback("Congratulations!");
     return;
   }
 
-  const q = quizQuestions[quizIndex];
+  const q = quiz[quizIndex];
 
-  showQuestion(q.q);
+  question(q[0]);
+  $("game-choices").replaceChildren();
 
-  const container = $("game-choices");
-  if (!container) return;
-
-  container.replaceChildren();
-
-  q.c.forEach(choice => {
-    addChoice(choice, () => {
-      if (choice === q.a) {
+  q[2].forEach(answer => {
+    choice(answer, () => {
+      if (answer === q[1]) {
         quizIndex++;
-        showFeedback("Correct answer!");
-        setTimeout(showQuizQuestion, 700);
+        feedback("Correct!");
+        setTimeout(showQuiz, 700);
       } else {
-        showFeedback("Incorrect. Try again!");
+        feedback("Incorrect. Try again!");
       }
     });
   });
@@ -619,110 +466,95 @@ function showQuizQuestion() {
 
 /* ---------- WORD PUZZLE ---------- */
 
-const wordQuestions = [
-  { word: "LEPPA", answer: "APPLE" },
-  { word: "RATSE", answer: "STARE" },
-  { word: "NOLPTEA", answer: "PLANETO" }
+const words = [
+  ["LEPPA", "APPLE"],
+  ["RATSE", "STARE"],
+  ["NOLPTEA", "PLANETO"]
 ];
 
-let wordIndex = 0;
-
-function startWordGame() {
+function startWord() {
   wordIndex = 0;
-  showWordQuestion();
+  showWord();
 }
 
-function showWordQuestion() {
-  if (wordIndex >= wordQuestions.length) {
-    showQuestion("Word Puzzle completed!");
-    showFeedback("Well done!");
+function showWord() {
+  if (wordIndex >= words.length) {
+    question("Word Puzzle completed!");
+    feedback("Well done!");
     return;
   }
 
-  const q = wordQuestions[wordIndex];
+  question("Unscramble: " + words[wordIndex][0]);
 
-  showQuestion("Unscramble this word: " + q.word);
-
-  const container = $("game-choices");
-  if (!container) return;
-
-  container.replaceChildren();
+  const area = $("game-choices");
+  area.replaceChildren();
 
   const input = document.createElement("input");
-  input.type = "text";
   input.placeholder = "Your answer";
 
   const button = document.createElement("button");
+  button.className = "primary";
   button.textContent = "Check Answer";
 
   button.addEventListener("click", () => {
-    if (input.value.trim().toUpperCase() === q.answer) {
+    if (input.value.trim().toUpperCase() === words[wordIndex][1]) {
       wordIndex++;
-      showFeedback("Correct!");
-      setTimeout(showWordQuestion, 700);
+      feedback("Correct!");
+      setTimeout(showWord, 700);
     } else {
-      showFeedback("Try again!");
+      feedback("Try again!");
     }
   });
 
-  container.append(input, button);
+  area.append(input, button);
 }
 
-/* ---------- INITIALIZATION ---------- */
+/* ---------- STARTUP ---------- */
 
 function initializeNexora() {
-  const savedTheme =
-    localStorage.getItem(STORAGE.theme) || "dark";
-
-  const savedLanguage =
-    localStorage.getItem(STORAGE.language) || "English";
-
-  const savedSound =
-    localStorage.getItem(STORAGE.sound) || "on";
-
-  applyTheme(savedTheme);
+  changeTheme(localStorage.getItem(KEY.theme) || "dark");
 
   if ($("theme")) {
-    $("theme").value = savedTheme;
+    $("theme").value = localStorage.getItem(KEY.theme) || "dark";
   }
 
   if ($("settings-language")) {
-    $("settings-language").value = savedLanguage;
+    $("settings-language").value =
+      localStorage.getItem(KEY.language) || "en";
   }
 
   if ($("sound-toggle")) {
     $("sound-toggle").textContent =
-      savedSound === "on" ? "On" : "Off";
+      localStorage.getItem(KEY.sound) === "off"
+        ? "Welcome Voice: OFF"
+        : "Welcome Voice: ON";
   }
 
   if ($("nickname")) {
-    $("nickname").value =
-      localStorage.getItem(STORAGE.nickname) || "";
+    $("nickname").value = localStorage.getItem(KEY.nickname) || "";
   }
 
   renderIdeas();
 
-  const splash = $("splash");
+  // Make app visible behind the splash screen
+  $("app")?.classList.remove("hidden");
 
+  // Slower, longer welcome experience
   setTimeout(() => {
-    if (splash) {
-      splash.classList.add("hidden");
-    }
+    $("splash")?.classList.add("hidden");
 
-    if (localStorage.getItem(STORAGE.session) === "guest") {
+    if (localStorage.getItem(KEY.session) === "guest") {
       showPage("home");
-    } else if (localStorage.getItem(STORAGE.country)) {
+    } else if (localStorage.getItem(KEY.country)) {
       showPage("login");
     } else {
       showPage("welcome");
     }
-  }, 2200);
+  }, 4500);
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => {
-        console.log("Service Worker registration failed:", error);
-      });
+      .catch(error => console.log("Offline support:", error));
   }
 }
 
