@@ -1,1 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>NEXORA — Explore Beyond Tomorrow</title>
 
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080d20;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:22px 20px;
+ display:flex;justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #202b4a;
+}
+.logo{font-size:25px;font-weight:bold;letter-spacing:3px}
+.logo span{color:#6c8cff}
+.profile{
+ border:1px solid #596cbb;
+ border-radius:50%;padding:10px;
+ color:#9cb4ff;
+}
+.hero{
+ padding:40px 22px 30px;
+ text-align:center;
+}
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero h1 span{color:#7795ff}
+.hero p{color:#aab5d2;line-height:1.6}
+.tag{
+ display:inline-block;margin-bottom:18px;
+ padding:7px 14px;border-radius:20px;
+ background:#172448;color:#9db5ff;
+ font-size:12px;letter-spacing:2px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;padding:15px;
+ max-width:600px;margin:auto;
+}
+.card{
+ background:linear-gradient(145deg,#17264b,#10182f);
+ border:1px solid #293c69;
+ border-radius:18px;padding:22px 15px;
+ min-height:145px;cursor:pointer;
+ transition:.2s;
+}
+.card:active{transform:scale(.97)}
+.icon{font-size:30px;margin-bottom:15px}
+.card h3{font-size:17px;margin-bottom:7px}
+.card p{font-size:12px;color:#aab5d2;line-height:1.5}
+.section{
+ display:none;padding:25px 20px;
+ max-width:600px;margin:auto;
+}
+.section h2{color:#8daaff;margin-bottom:15px}
+.section p{color:#c0c9df;line-height:1.7}
+.back{
+ background:#1c2d55;color:white;
+ border:1px solid #536ba7;
+ padding:11px 18px;border-radius:10px;
+ margin-bottom:25px;cursor:pointer;
+}
+footer{
+ text-align:center;padding:30px 15px;
+ color:#7383a9;font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">NEX<span>ORA</span></div>
+ <div class="profile">👤</div>
+</header>
+
+<main id="home">
+
+ <div class="hero">
+  <div class="tag">THE FUTURE STARTS HERE</div>
+  <h1>Explore Beyond <span>Tomorrow.</span></h1>
+  <p>Discover Artificial Intelligence, Space, Knowledge and new possibilities.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="card" onclick="openPage('ai')">
+   <div class="icon">🤖</div>
+   <h3>AI ZONE</h3>
+   <p>Explore Artificial Intelligence</p>
+  </div>
+
+  <div class="card" onclick="openPage('space')">
+   <div class="icon">🚀</div>
+   <h3>SPACE ZONE</h3>
+   <p>Discover the universe</p>
+  </div>
+
+  <div class="card" onclick="openPage('brain')">
+   <div class="icon">🧠</div>
+   <h3>BRAIN ZONE</h3>
+   <p>Ideas, creativity and connection</p>
+  </div>
+
+  <div class="card" onclick="openPage('learn')">
+   <div class="icon">📚</div>
+   <h3>LEARNING ZONE</h3>
+   <p>Learn something new every day</p>
+  </div>
+
+ </div>
+
+ <footer>
+  NEXORA © 2026<br>
+  Explore Beyond Tomorrow.
+ </footer>
+</main>
+
+<div id="ai" class="section">
+ <button class="back" onclick="goHome()">← Back</button>
+ <h2>🤖 AI ZONE</h2>
+ <p>Welcome to AI Zone! Discover how Artificial Intelligence works, its benefits, risks and future opportunities.</p>
+</div>
+
+<div id="space" class="section">
+ <button class="back" onclick="goHome()">← Back</button>
+ <h2>🚀 SPACE ZONE</h2>
+ <p>Explore planets, galaxies, stars and the mysteries of our universe.</p>
+</div>
+
+<div id="brain" class="section">
+ <button class="back" onclick="goHome()">← Back</button>
+ <h2>🧠 BRAIN ZONE</h2>
+ <p>A future community for sharing ideas, achievements and learning experiences.</p>
+</div>
+
+<div id="learn" class="section">
+ <button class="back" onclick="goHome()">← Back</button>
+ <h2>📚 LEARNING ZONE</h2>
+ <p>Your journey to knowledge starts here. Learn technology, science and new skills.</p>
+</div>
+
+<script>
+function openPage(id){
+ document.getElementById("home").style.display="none";
+ document.querySelectorAll(".section").forEach(s=>{
+  s.style.display="none";
+ });
+ document.getElementById(id).style.display="block";
+ window.scrollTo(0,0);
+}
+function goHome(){
+ document.querySelectorAll(".section").forEach(s=>{
+  s.style.display="none";
+ });
+ document.getElementById("home").style.display="block";
+ window.scrollTo(0,0);
+}
+</script>
+
+</body>
+  </html>
