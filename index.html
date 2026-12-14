@@ -5,613 +5,333 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d20">
 <meta name="description" content="NEXORA — Explore Beyond Tomorrow">
-<title>NEXORA — Explore Beyond Tomorrow</title>
+<title>NEXORA | Explore Beyond Tomorrow</title>
 
-<style>
-:root {
-  --bg:#080d20;
-  --panel:#111a35;
-  --panel2:#172344;
-  --text:#f4f7ff;
-  --muted:#aab6d4;
-  --blue:#3987ff;
-  --purple:#9b5cff;
-  --border:rgba(255,255,255,.1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;min-height:100vh;
-  transition:.3s;
-}
-body.light{
-  --bg:#f2f5ff;--panel:#fff;--panel2:#e8edff;
-  --text:#17213b;--muted:#5d6985;
-  --border:rgba(20,40,90,.13);
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-header{
-  display:flex;justify-content:space-between;
-  align-items:center;padding:16px 5%;
-  border-bottom:1px solid var(--border);
-  position:sticky;top:0;background:var(--bg);z-index:10;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:3px}
-.logo span{color:var(--blue)}
-.container{max-width:1050px;margin:auto;padding:25px 18px}
-.panel{
-  background:var(--panel);border:1px solid var(--border);
-  padding:22px;border-radius:20px;margin:16px 0;
-}
-h1{font-size:clamp(30px,7vw,54px);margin:12px 0}
-h2{margin-bottom:12px}
-p{line-height:1.65;color:var(--muted);margin:8px 0}
-button{
-  border:0;border-radius:12px;padding:12px 18px;
-  color:white;background:linear-gradient(110deg,var(--blue),var(--purple));
-  font-weight:bold;margin:5px 3px;
-}
-.secondary{
-  background:var(--panel2);color:var(--text);
-  border:1px solid var(--border);
-}
-input,select,textarea{
-  width:100%;padding:13px;margin:8px 0;
-  border-radius:10px;border:1px solid var(--border);
-  background:var(--panel2);color:var(--text);
-}
-textarea{min-height:100px;resize:vertical}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:14px;margin-top:18px;
-}
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:17px;padding:20px;cursor:pointer;transition:.2s;
-}
-.card:hover{transform:translateY(-4px);border-color:var(--blue)}
-.icon{font-size:32px;margin-bottom:12px}
-.tag{color:#8cbaff;font-size:12px;letter-spacing:2px;font-weight:bold}
-footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
-.nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
-.nav button{font-size:13px}
-.hero{
-  padding:35px 20px;border-radius:22px;
-  background:radial-gradient(circle at top right,#47328a,transparent 48%),
-  linear-gradient(120deg,#101d40,#10132b);
-  border:1px solid var(--border);
-}
-body.light .hero{background:linear-gradient(120deg,#dce7ff,#eee5ff)}
-body.light .hero p{color:#465574}
-.notice{
-  font-size:12px;color:var(--muted);padding:12px;
-  background:var(--panel2);border-radius:10px;margin:12px 0;
-}
-.item{padding:14px;border-bottom:1px solid var(--border)}
-#splash{
-  min-height:100vh;display:flex;align-items:center;
-  justify-content:center;flex-direction:column;text-align:center;
-  background:radial-gradient(circle,#202d62,#080d20 65%);
-}
-.splashLogo{
-  font-size:48px;font-weight:900;letter-spacing:8px;
-  animation:glow 1.8s infinite alternate;
-}
-.splashLogo span{color:#58a2ff}
-@keyframes glow{
-  from{text-shadow:0 0 8px #3987ff}
-  to{text-shadow:0 0 35px #9b5cff,0 0 60px #3987ff}
-}
-#app{min-height:100vh}
-@media(max-width:500px){
-  header{padding:13px}
-  .logo{font-size:19px}
-  .container{padding:17px 13px}
-  .panel{padding:17px}
-}
-</style>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
 </head>
 
 <body>
 
-<!-- SPLASH SCREEN -->
-<section id="splash">
-  <div class="splashLogo">N<span>EXORA</span></div>
-  <p>EXPLORE BEYOND TOMORROW</p>
-  <p>Initializing your universe...</p>
-</section>
-
-<div id="app" class="hidden">
-
-<header>
-  <div class="logo">N<span>EXORA</span></div>
-  <button class="secondary" onclick="showPage('settings')">⚙ Settings</button>
-</header>
-
-<main class="container">
-
-<!-- WELCOME -->
-<section id="welcome" class="page hidden">
-  <div class="hero">
-    <div class="tag">WELCOME TO YOUR UNIVERSE</div>
-    <h1>Explore Beyond Tomorrow.</h1>
-    <p>Discover technology, explore space, learn new skills and share your ideas.</p>
-    <button onclick="showPage('setup')">Get Started →</button>
-  </div>
-</section>
-
-<!-- COUNTRY AND LANGUAGE -->
-<section id="setup" class="page hidden">
-  <div class="panel">
-    <div class="tag">PERSONALIZE YOUR EXPERIENCE</div>
-    <h2>Choose your country</h2>
-
-    <input id="country" list="countries" placeholder="Search your country">
-
-    <datalist id="countries">
-      <option value="India">
-      <option value="United States">
-      <option value="United Kingdom">
-      <option value="Canada">
-      <option value="Australia">
-      <option value="Germany">
-      <option value="France">
-      <option value="Japan">
-      <option value="China">
-      <option value="Brazil">
-      <option value="Pakistan">
-      <option value="Nepal">
-      <option value="Bangladesh">
-      <option value="South Africa">
-      <option value="United Arab Emirates">
-      <option value="Saudi Arabia">
-      <option value="Singapore">
-      <option value="New Zealand">
-      <option value="Indonesia">
-      <option value="Malaysia">
-      <option value="Italy">
-      <option value="Spain">
-      <option value="Mexico">
-      <option value="South Korea">
-      <option value="Sri Lanka">
-      <option value="Thailand">
-    </datalist>
-
-    <h2>Choose your language</h2>
-    <select id="language">
-      <option value="en">English</option>
-      <option value="hi">हिन्दी</option>
-    </select>
-
-    <button onclick="saveSetup()">Continue →</button>
-  </div>
-</section>
-
-<!-- LOGIN -->
-<section id="login" class="page hidden">
-  <div class="panel">
-    <div class="tag">YOUR NEXORA JOURNEY</div>
-    <h2>Welcome aboard!</h2>
-    <p>Account login will be connected after secure backend setup.</p>
-
-    <button onclick="demoLogin()">Continue with Google</button>
-    <button class="secondary" onclick="demoLogin()">Continue with Mobile</button>
-
-    <div class="notice">
-      Demo mode: No email, phone number or password is collected.
-      Real authentication is not active yet.
-    </div>
-
-    <button class="secondary" onclick="enterGuest()">Explore as Guest</button>
-  </div>
-</section>
-
-<!-- HOME -->
-<section id="home" class="page hidden">
-  <div class="hero">
-    <div class="tag">WELCOME TO NEXORA 2.0</div>
-    <h1>Your Universe. Your Discovery.</h1>
-    <p>One platform. Infinite possibilities.</p>
-  </div>
-
-  <div class="grid">
-    <div class="card" onclick="showPage('ai')">
-      <div class="icon">🤖</div>
-      <h2>AI Zone</h2>
-      <p>Explore Artificial Intelligence and its impact.</p>
-    </div>
-
-    <div class="card" onclick="showPage('space')">
-      <div class="icon">🌌</div>
-      <h2>Space Zone</h2>
-      <p>Discover planets, galaxies and the universe.</p>
-    </div>
-
-    <div class="card" onclick="showPage('learning')">
-      <div class="icon">📚</div>
-      <h2>Learning Zone</h2>
-      <p>Learn science, coding and technology.</p>
-    </div>
-
-    <div class="card" onclick="showPage('brain')">
-      <div class="icon">🧠</div>
-      <h2>Brain Zone</h2>
-      <p>Share ideas and track your progress.</p>
-    </div>
-
-    <div class="card" onclick="showPage('community')">
-      <div class="icon">🌍</div>
-      <h2>Community</h2>
-      <p>Explore the future of global collaboration.</p>
-    </div>
-  </div>
-</section>
-
-<!-- AI ZONE -->
-<section id="ai" class="page hidden">
-  <div class="panel">
-    <div class="tag">ARTIFICIAL INTELLIGENCE</div>
-    <h1>🤖 AI Zone</h1>
-
-    <h2>What is AI?</h2>
-    <p>Artificial Intelligence is technology that helps computers perform tasks that normally require human intelligence.</p>
-
-    <h2>How does AI work?</h2>
-    <p>AI systems learn patterns from data and use those patterns to generate predictions or responses.</p>
-
-    <h2>Uses of AI</h2>
-    <p>Healthcare research, education, translation, agriculture, transportation and scientific discovery.</p>
-
-    <h2>AI and Jobs</h2>
-    <p>AI can automate some tasks and create new opportunities. Learning new skills and adapting to technology is important.</p>
-
-    <h2>Risks and Misuse</h2>
-    <p>AI can produce incorrect information, affect privacy and spread misinformation. Always verify important information.</p>
-
-    <h2>Responsible AI</h2>
-    <p>Use AI carefully, protect personal information and never blindly trust generated answers.</p>
-  </div>
-</section>
-
-<!-- SPACE ZONE -->
-<section id="space" class="page hidden">
-  <div class="panel">
-    <div class="tag">BEYOND OUR WORLD</div>
-    <h1>🌌 Space Zone</h1>
-    <h2>Our Solar System</h2>
-
-    <div class="grid">
-      <div class="card">☿ Mercury<p>Closest planet to the Sun.</p></div>
-      <div class="card">♀ Venus<p>Our hottest planet.</p></div>
-      <div class="card">🌍 Earth<p>Our home planet.</p></div>
-      <div class="card">🔴 Mars<p>The Red Planet.</p></div>
-      <div class="card">🟠 Jupiter<p>The largest planet.</p></div>
-      <div class="card">🪐 Saturn<p>Famous for its rings.</p></div>
-      <div class="card">🔵 Uranus<p>An ice giant.</p></div>
-      <div class="card">🔵 Neptune<p>A distant ice giant.</p></div>
-    </div>
-
-    <h2>Explore More</h2>
-    <p>Galaxies, stars, black holes, space missions and discoveries are part of our learning journey.</p>
-  </div>
-</section>
-
-<!-- LEARNING ZONE -->
-<section id="learning" class="page hidden">
-  <div class="panel">
-    <div class="tag">KNOWLEDGE STARTS HERE</div>
-    <h1>📚 Learning Zone</h1>
-
-    <div class="grid">
-      <div class="card"><h2>💻 Coding</h2><p>Start with HTML, CSS and JavaScript.</p></div>
-      <div class="card"><h2>🔬 Science</h2><p>Explore physics, chemistry and biology.</p></div>
-      <div class="card"><h2>🤖 AI Learning</h2><p>Understand AI concepts and applications.</p></div>
-      <div class="card"><h2>🚀 Technology</h2><p>Discover modern and future technologies.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- BRAIN ZONE -->
-<section id="brain" class="page hidden">
-  <div class="panel">
-    <div class="tag">THINK • CREATE • GROW</div>
-    <h1>🧠 Brain Zone</h1>
-    <h2>Ideas Board</h2>
-    <p>Record your ideas, progress and challenges.</p>
-
-    <select id="ideaType">
-      <option>New Idea</option>
-      <option>My Progress</option>
-      <option>My Challenge</option>
-    </select>
-
-    <textarea id="ideaText" placeholder="Write your idea or progress..."></textarea>
-    <button onclick="addIdea()">Save Entry</button>
-
-    <div class="notice">
-      Your entries are stored only on this device for now.
-      They are not shared with other users.
-    </div>
-
-    <div id="ideaList"></div>
-  </div>
-</section>
-
-<!-- COMMUNITY -->
-<section id="community" class="page hidden">
-  <div class="panel">
-    <div class="tag">CONNECT • SHARE • DISCOVER</div>
-    <h1>🌍 Community</h1>
-
-    <p>A place designed for people to share ideas, projects, learning progress and challenges.</p>
-
-    <div class="notice">
-      Community is currently a preview. Real user accounts, shared posts, comments and messaging require a secure backend.
-    </div>
-
-    <h2>Coming to NEXORA</h2>
-    <p>• Share projects</p>
-    <p>• Discuss new ideas</p>
-    <p>• Celebrate learning progress</p>
-    <p>• Connect with learners worldwide</p>
-  </div>
-</section>
-
-<!-- SETTINGS -->
-<section id="settings" class="page hidden">
-  <div class="panel">
-    <div class="tag">PERSONALIZE NEXORA</div>
-    <h1>⚙ Settings</h1>
-
-    <h2>Appearance</h2>
-    <select id="theme" onchange="changeTheme(this.value)">
-      <option value="dark">Dark Theme</option>
-      <option value="light">Light Theme</option>
-      <option value="system">System Default</option>
-    </select>
-
-    <h2>Language</h2>
-    <select id="settingsLanguage" onchange="changeLanguage(this.value)">
-      <option value="en">English</option>
-      <option value="hi">हिन्दी</option>
-    </select>
-
-    <h2>Sound</h2>
-    <button class="secondary" id="soundButton" onclick="toggleSound()">Sound: OFF</button>
-
-    <h2>Profile</h2>
-    <input id="nickname" placeholder="Choose a display nickname">
-    <button onclick="saveNickname()">Save Nickname</button>
-
-    <h2>About</h2>
-    <p>NEXORA — Explore Beyond Tomorrow.</p>
-    <p>Version 2.0 Preview</p>
-  </div>
-</section>
-
-<!-- NAVIGATION -->
-<div class="nav">
-  <button class="secondary" onclick="showPage('home')">⌂ Home</button>
-  <button class="secondary" onclick="showPage('ai')">AI</button>
-  <button class="secondary" onclick="showPage('space')">Space</button>
-  <button class="secondary" onclick="showPage('learning')">Learning</button>
-  <button class="secondary" onclick="showPage('brain')">Brain</button>
-  <button class="secondary" onclick="showPage('community')">Community</button>
+<div id="splash">
+  <div class="splash-star">✦</div>
+  <div class="splash-logo">NEXORA</div>
+  <div class="splash-tagline">EXPLORE BEYOND TOMORROW</div>
+  <div class="loader"><span></span></div>
 </div>
 
-<button class="secondary" onclick="goBack()">← Back</button>
+<header id="header" class="hidden">
+  <a class="brand" href="#" onclick="showPage('home')">NEXORA<span>.</span></a>
+  <button class="settings-button" onclick="showPage('settings')">⚙</button>
+</header>
+
+<main id="app" class="hidden">
+
+  <!-- WELCOME -->
+  <section id="welcome" class="page">
+    <div class="hero">
+      <span class="eyebrow">WELCOME TO YOUR UNIVERSE</span>
+      <h1>Explore Beyond Tomorrow.</h1>
+      <p>Discover technology, explore space, learn new skills and challenge your mind.</p>
+      <button class="primary" onclick="showPage('setup')">Begin Your Journey →</button>
+    </div>
+  </section>
+
+  <!-- COUNTRY AND LANGUAGE -->
+  <section id="setup" class="page hidden">
+    <div class="section-heading">
+      <span class="eyebrow">PERSONALIZE YOUR EXPERIENCE</span>
+      <h1>Let's get started.</h1>
+      <p>Choose your country and preferred language.</p>
+    </div>
+
+    <div class="panel">
+      <label for="country">Country</label>
+      <input id="country" list="country-list" placeholder="Search your country">
+
+      <datalist id="country-list">
+        <option value="India">
+        <option value="United States">
+        <option value="United Kingdom">
+        <option value="Canada">
+        <option value="Australia">
+        <option value="Germany">
+        <option value="France">
+        <option value="Japan">
+        <option value="Nepal">
+        <option value="Bangladesh">
+        <option value="Singapore">
+        <option value="Brazil">
+        <option value="South Africa">
+        <option value="New Zealand">
+      </datalist>
+
+      <label for="language">Language</label>
+      <select id="language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+
+      <button class="primary full" onclick="saveSetup()">Continue →</button>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login" class="page hidden">
+    <div class="panel login-panel">
+      <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+      <h1>Welcome aboard.</h1>
+      <p>Choose how you want to explore NEXORA.</p>
+
+      <button class="primary full" onclick="showAuthNotice()">Continue with Google</button>
+      <button class="secondary full" onclick="showAuthNotice()">Continue with Mobile</button>
+      <button class="outline full" onclick="enterGuest()">Explore as Guest</button>
+
+      <p class="notice">Preview version: real account authentication and OTP are not connected yet. Never enter passwords or OTPs in this demo.</p>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="home" class="page hidden">
+    <div class="hero home-hero">
+      <span class="eyebrow">NEXORA 2.1</span>
+      <h1 id="home-greeting">Your Universe. Your Discovery.</h1>
+      <p>One platform. Infinite possibilities.</p>
+    </div>
+
+    <div class="section-heading">
+      <h2>Explore NEXORA</h2>
+      <p>Choose your next destination.</p>
+    </div>
+
+    <div class="feature-grid">
+      <button class="feature-card" onclick="showPage('ai')">
+        <span>🤖</span><h3>AI Zone</h3><p>Explore artificial intelligence.</p>
+      </button>
+
+      <button class="feature-card" onclick="showPage('space')">
+        <span>🌌</span><h3>Space Zone</h3><p>Discover the universe.</p>
+      </button>
+
+      <button class="feature-card" onclick="showPage('learning')">
+        <span>📚</span><h3>Learning Zone</h3><p>Build new skills.</p>
+      </button>
+
+      <button class="feature-card" onclick="showPage('brain')">
+        <span>🧠</span><h3>Brain Zone</h3><p>Think, play and create.</p>
+      </button>
+
+      <button class="feature-card" onclick="showPage('community')">
+        <span>🌍</span><h3>Community</h3><p>Discover the future community.</p>
+      </button>
+
+      <button class="feature-card" onclick="showPage('profile')">
+        <span>👤</span><h3>My Profile</h3><p>Your local profile.</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- AI ZONE -->
+  <section id="ai" class="page hidden">
+    <div class="section-heading">
+      <span class="eyebrow">INTELLIGENCE OF TOMORROW</span>
+      <h1>🤖 AI Zone</h1>
+      <p>Understand the technology shaping our world.</p>
+    </div>
+
+    <article class="panel">
+      <h2>What is Artificial Intelligence?</h2>
+      <p>Artificial Intelligence (AI) is technology that allows computer systems to perform tasks such as recognizing patterns, understanding language and making predictions.</p>
+    </article>
+
+    <article class="panel">
+      <h2>How does AI work?</h2>
+      <p>AI systems learn patterns from data using mathematical methods. They use those patterns to generate predictions, recommendations or responses.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Where is AI used?</h2>
+      <ul>
+        <li>Education and learning support</li>
+        <li>Healthcare research</li>
+        <li>Language translation</li>
+        <li>Agriculture and weather analysis</li>
+        <li>Transport and scientific research</li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h2>AI and Future Jobs</h2>
+      <p>AI can automate some tasks and create new kinds of work. Skills such as critical thinking, creativity, communication and programming will remain valuable.</p>
+    </article>
+
+    <article class="panel">
+      <h2>Risks and Misuse</h2>
+      <p>AI can produce incorrect information, affect privacy and help spread misinformation. Check important facts, protect personal information and use AI responsibly.</p>
+    </article>
+  </section>
+
+  <!-- SPACE ZONE -->
+  <section id="space" class="page hidden">
+    <div class="section-heading">
+      <span class="eyebrow">BEYOND OUR WORLD</span>
+      <h1>🌌 Space Zone</h1>
+      <p>Explore planets, stars and galaxies.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card"><span>☿</span><h3>Mercury</h3><p>The closest planet to the Sun.</p></article>
+      <article class="feature-card"><span>♀</span><h3>Venus</h3><p>The hottest planet in our solar system.</p></article>
+      <article class="feature-card"><span>🌍</span><h3>Earth</h3><p>Our home planet.</p></article>
+      <article class="feature-card"><span>🔴</span><h3>Mars</h3><p>Known as the Red Planet.</p></article>
+      <article class="feature-card"><span>🟠</span><h3>Jupiter</h3><p>The largest planet.</p></article>
+      <article class="feature-card"><span>🪐</span><h3>Saturn</h3><p>Famous for its rings.</p></article>
+      <article class="feature-card"><span>🔵</span><h3>Uranus</h3><p>An ice giant.</p></article>
+      <article class="feature-card"><span>🔵</span><h3>Neptune</h3><p>A distant ice giant.</p></article>
+    </div>
+
+    <article class="panel">
+      <h2>Beyond the Solar System</h2>
+      <p>Explore galaxies, nebulae, black holes, stars and discoveries from space missions.</p>
+    </article>
+  </section>
+
+  <!-- LEARNING ZONE -->
+  <section id="learning" class="page hidden">
+    <div class="section-heading">
+      <span class="eyebrow">LEARN SOMETHING NEW</span>
+      <h1>📚 Learning Zone</h1>
+      <p>Knowledge is your greatest tool.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card"><span>💻</span><h3>Coding</h3><p>Begin with HTML, CSS, JavaScript and programming logic.</p></article>
+      <article class="feature-card"><span>🔬</span><h3>Science</h3><p>Discover physics, chemistry and biology.</p></article>
+      <article class="feature-card"><span>🤖</span><h3>AI Learning</h3><p>Understand AI concepts and responsible use.</p></article>
+      <article class="feature-card"><span>🚀</span><h3>Technology</h3><p>Explore modern and emerging technologies.</p></article>
+    </div>
+  </section>
+
+  <!-- BRAIN ZONE -->
+  <section id="brain" class="page hidden">
+    <div class="section-heading">
+      <span class="eyebrow">THINK • CREATE • GROW</span>
+      <h1>🧠 Brain Zone</h1>
+      <p>Challenge your thinking and save your ideas.</p>
+    </div>
+
+    <div class="panel">
+      <h2>💡 Ideas Board</h2>
+      <select id="idea-type">
+        <option>New Idea</option>
+        <option>My Progress</option>
+        <option>My Challenge</option>
+      </select>
+      <textarea id="idea-text" placeholder="Write your idea or progress..."></textarea>
+      <button class="primary" onclick="addIdea()">Save Entry</button>
+      <div id="idea-list"></div>
+      <p class="notice">Ideas are saved locally on this device. They are not shared publicly.</p>
+    </div>
+
+    <div class="section-heading"><h2>Brain Games</h2></div>
+
+    <div class="feature-grid">
+      <button class="feature-card" onclick="startGame('memory')"><span>🧩</span><h3>Memory Game</h3><p>Remember the pattern.</p></button>
+      <button class="feature-card" onclick="startGame('logic')"><span>🔍</span><h3>Logic Puzzle</h3><p>Find the missing number.</p></button>
+      <button class="feature-card" onclick="startGame('number')"><span>🔢</span><h3>Number Challenge</h3><p>Test your mental maths.</p></button>
+      <button class="feature-card" onclick="startGame('quiz')"><span>❓</span><h3>Quiz Challenge</h3><p>Test your knowledge.</p></button>
+      <button class="feature-card" onclick="startGame('word')"><span>🔤</span><h3>Word Puzzle</h3><p>Unscramble a word.</p></button>
+    </div>
+
+    <div id="game-area" class="panel hidden">
+      <h2 id="game-title">Game</h2>
+      <p id="game-question"></p>
+      <div id="game-choices"></div>
+      <p id="game-feedback" aria-live="polite"></p>
+      <button class="secondary" onclick="closeGame()">Close Game</button>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community" class="page hidden">
+    <div class="section-heading">
+      <span class="eyebrow">CONNECT • SHARE • DISCOVER</span>
+      <h1>🌍 Community</h1>
+      <p>A place designed for curious learners worldwide.</p>
+    </div>
+
+    <article class="panel">
+      <h2>Coming in a future update</h2>
+      <p>Share learning projects, exchange ideas, discuss challenges and celebrate progress.</p>
+      <p class="notice">Community is currently a preview. Public posts, messaging and shared accounts require a secure backend, privacy controls and moderation.</p>
+    </article>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" class="page hidden">
+    <div class="section-heading">
+      <span class="eyebrow">YOUR NEXORA SPACE</span>
+      <h1>👤 My Profile</h1>
+    </div>
+
+    <div class="panel">
+      <label for="nickname">Display nickname</label>
+      <input id="nickname" maxlength="24" placeholder="Choose a nickname">
+      <button class="primary" onclick="saveNickname()">Save Profile</button>
+      <p id="profile-message"></p>
+      <p class="notice">Use a nickname. Do not add private information such as your phone number or home address.</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="page hidden">
+    <div class="section-heading">
+      <span class="eyebrow">MAKE IT YOURS</span>
+      <h1>⚙ Settings</h1>
+    </div>
+
+    <div class="panel">
+      <label for="theme">Appearance</label>
+      <select id="theme" onchange="changeTheme(this.value)">
+        <option value="dark">Dark Theme</option>
+        <option value="light">Light Theme</option>
+        <option value="system">System Default</option>
+      </select>
+
+      <label for="settings-language">Language</label>
+      <select id="settings-language" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+
+      <h3>Welcome Voice</h3>
+      <button class="secondary" id="sound-toggle" onclick="toggleSound()">Welcome Voice: OFF</button>
+      <button class="secondary" onclick="playWelcome()">▶ Test Voice</button>
+
+      <h3>Session</h3>
+      <button class="outline" onclick="logout()">Sign Out</button>
+
+      <h3>About NEXORA</h3>
+      <p>Explore Beyond Tomorrow.</p>
+      <p>Version 2.1 Preview</p>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button onclick="showPage('home')">⌂<small>Home</small></button>
+    <button onclick="showPage('ai')">🤖<small>AI</small></button>
+    <button onclick="showPage('space')">🌌<small>Space</small></button>
+    <button onclick="showPage('learning')">📚<small>Learn</small></button>
+    <button onclick="showPage('brain')">🧠<small>Brain</small></button>
+  </nav>
 
 </main>
 
-<footer>
+<footer id="footer" class="hidden">
   NEXORA © 2026 · EXPLORE BEYOND TOMORROW
 </footer>
-</div>
 
-<script>
-const pages = document.querySelectorAll(".page");
-let currentPage = "welcome";
-let previousPage = "welcome";
-let soundEnabled = false;
-
-function showPage(id) {
-  const target = document.getElementById(id);
-  if (!target) return;
-
-  if (currentPage !== id) previousPage = currentPage;
-
-  pages.forEach(p => p.classList.add("hidden"));
-  target.classList.remove("hidden");
-
-  currentPage = id;
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function goBack() {
-  if (["ai","space","learning","brain","community","settings"].includes(currentPage)) {
-    showPage("home");
-  } else if (currentPage === "login") {
-    showPage("setup");
-  } else if (currentPage === "setup") {
-    showPage("welcome");
-  } else {
-    showPage("home");
-  }
-}
-
-function saveSetup() {
-  const country = document.getElementById("country").value.trim();
-  const language = document.getElementById("language").value;
-
-  if (!country) {
-    alert("Please enter your country.");
-    return;
-  }
-
-  localStorage.setItem("nexoraCountry",country);
-  localStorage.setItem("nexoraLanguage",language);
-
-  document.getElementById("settingsLanguage").value = language;
-
-  showPage("login");
-}
-
-function demoLogin() {
-  alert("Real Google and Mobile login will be enabled after secure backend integration. You can explore as a guest now.");
-}
-
-function enterGuest() {
-  localStorage.setItem("nexoraStarted","yes");
-  showPage("home");
-}
-
-function changeTheme(value) {
-  localStorage.setItem("nexoraTheme",value);
-  applyTheme(value);
-}
-
-function applyTheme(value) {
-  const light = value === "light" ||
-    (value === "system" &&
-    window.matchMedia("(prefers-color-scheme: light)").matches);
-
-  document.body.classList.toggle("light",light);
-  document.getElementById("theme").value = value;
-}
-
-function changeLanguage(value) {
-  localStorage.setItem("nexoraLanguage",value);
-
-  alert(
-    value === "hi"
-    ? "भाषा हिन्दी चुनी गई है। अधिक सामग्री का अनुवाद आगे जोड़ा जाएगा।"
-    : "English selected. More translated content will be added."
-  );
-}
-
-function toggleSound() {
-  soundEnabled = !soundEnabled;
-
-  document.getElementById("soundButton").textContent =
-    "Sound: " + (soundEnabled ? "ON" : "OFF");
-
-  localStorage.setItem("nexoraSound",soundEnabled ? "on" : "off");
-
-  if (soundEnabled) {
-    try {
-      const audio = new (window.AudioContext || window.webkitAudioContext)();
-      const oscillator = audio.createOscillator();
-      const gain = audio.createGain();
-
-      oscillator.connect(gain);
-      gain.connect(audio.destination);
-      gain.gain.value = 0.025;
-      oscillator.frequency.value = 520;
-      oscillator.start();
-      oscillator.stop(audio.currentTime + 0.08);
-    } catch(e) {}
-  }
-}
-
-function addIdea() {
-  const text = document.getElementById("ideaText").value.trim();
-  const type = document.getElementById("ideaType").value;
-
-  if (!text) {
-    alert("Please write something first.");
-    return;
-  }
-
-  const entries = JSON.parse(localStorage.getItem("nexoraIdeas") || "[]");
-
-  entries.unshift({
-    type,
-    text,
-    date:new Date().toLocaleDateString()
-  });
-
-  localStorage.setItem("nexoraIdeas",JSON.stringify(entries));
-  document.getElementById("ideaText").value = "";
-
-  renderIdeas();
-}
-
-function renderIdeas() {
-  const entries = JSON.parse(localStorage.getItem("nexoraIdeas") || "[]");
-  const list = document.getElementById("ideaList");
-
-  list.innerHTML = "";
-
-  entries.forEach((entry,index) => {
-    const div = document.createElement("div");
-    div.className = "item";
-
-    const title = document.createElement("strong");
-    title.textContent = entry.type + " · " + entry.date;
-
-    const content = document.createElement("p");
-    content.textContent = entry.text;
-
-    const del = document.createElement("button");
-    del.className = "secondary";
-    del.textContent = "Delete";
-
-    del.onclick = () => {
-      const updated = JSON.parse(localStorage.getItem("nexoraIdeas") || "[]");
-      updated.splice(index,1);
-      localStorage.setItem("nexoraIdeas",JSON.stringify(updated));
-      renderIdeas();
-    };
-
-    div.append(title,content,del);
-    list.appendChild(div);
-  });
-}
-
-function saveNickname() {
-  const name = document.getElementById("nickname").value.trim();
-
-  if (!name) {
-    alert("Enter a nickname first.");
-    return;
-  }
-
-  localStorage.setItem("nexoraNickname",name);
-  alert("Nickname saved on this device.");
-}
-
-function initialize() {
-  applyTheme(localStorage.getItem("nexoraTheme") || "dark");
-
-  document.getElementById("settingsLanguage").value =
-    localStorage.getItem("nexoraLanguage") || "en";
-
-  document.getElementById("nickname").value =
-    localStorage.getItem("nexoraNickname") || "";
-
-  soundEnabled = localStorage.getItem("nexoraSound") === "on";
-
-  document.getElementById("soundButton").textContent =
-    "Sound: " + (soundEnabled ? "ON" : "OFF");
-
-  renderIdeas();
-
-  setTimeout(() => {
-    document.getElementById("splash").classList.add("hidden");
-    document.getElementById("app").classList.remove("hidden");
-
-    if (localStorage.getItem("nexoraStarted") === "yes") {
-      showPage("home");
-    } else {
-      showPage("welcome");
-    }
-  },1800);
-}
-
-initialize();
-</script>
-
+<script src="script.js" defer></script>
 </body>
-      </html>
+          </html>
