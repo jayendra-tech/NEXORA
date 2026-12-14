@@ -1,0 +1,16 @@
+{
+  "name": "NEXORA - Explore Beyond Tomorrow",
+  "short_name": "NEXORA",
+  "description": "Explore AI, Space, Technology and Learning with NEXORA.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080d1c",
+  "theme_color": "#080d1c",
+  "categories": [
+    "education",
+    "science",
+    "technology"
+  ]
+}
