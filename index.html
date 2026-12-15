@@ -13,11 +13,18 @@
 
 <body>
 
-<div id="splash">
-  <div class="splash-star">✦</div>
-  <div class="splash-logo">NEXORA</div>
-  <div class="splash-tagline">EXPLORE BEYOND TOMORROW</div>
-  <div class="loader"><span></span></div>
+<div id="splash" aria-label="NEXORA loading">
+  <div class="splash-core">
+    <div class="splash-star">✦</div>
+    <div class="splash-logo">NEXORA</div>
+    <div class="splash-tagline">EXPLORE BEYOND TOMORROW</div>
+    <div class="loader"><span></span></div>
+  </div>
+  <div class="splash-welcome hidden" aria-live="polite">
+    <div class="welcome-orbit">✦</div>
+    <h1>WELCOME TO <span>NEXORA</span></h1>
+    <p>Explore AI • Discover Space • Learn • Create</p>
+  </div>
 </div>
 
 <header id="header" class="hidden">
@@ -97,6 +104,13 @@
       <span class="eyebrow">NEXORA 2.1</span>
       <h1 id="home-greeting">Your Universe. Your Discovery.</h1>
       <p>One platform. Infinite possibilities.</p>
+    </div>
+
+    <div class="panel xp-home-card">
+      <div class="xp-topline"><span>⭐ YOUR PROGRESS</span><strong id="home-level">Level 1</strong></div>
+      <div class="xp-total"><strong id="home-xp">0</strong><span> XP</span></div>
+      <div class="xp-track"><span id="home-xp-bar"></span></div>
+      <p id="home-xp-next" class="xp-caption">0 / 100 XP to next level</p>
     </div>
 
     <div class="section-heading">
@@ -205,11 +219,12 @@
     </div>
 
     <div class="feature-grid">
-      <article class="feature-card"><span>💻</span><h3>Coding</h3><p>Begin with HTML, CSS, JavaScript and programming logic.</p></article>
-      <article class="feature-card"><span>🔬</span><h3>Science</h3><p>Discover physics, chemistry and biology.</p></article>
-      <article class="feature-card"><span>🤖</span><h3>AI Learning</h3><p>Understand AI concepts and responsible use.</p></article>
-      <article class="feature-card"><span>🚀</span><h3>Technology</h3><p>Explore modern and emerging technologies.</p></article>
+      <article class="feature-card learning-card"><span>💻</span><h3>Coding</h3><p>Begin with HTML, CSS, JavaScript and programming logic.</p><button class="secondary" id="lesson-coding" onclick="completeLesson('coding')">Mark as completed · +20 XP</button></article>
+      <article class="feature-card learning-card"><span>🔬</span><h3>Science</h3><p>Discover physics, chemistry and biology.</p><button class="secondary" id="lesson-science" onclick="completeLesson('science')">Mark as completed · +20 XP</button></article>
+      <article class="feature-card learning-card"><span>🤖</span><h3>AI Learning</h3><p>Understand AI concepts and responsible use.</p><button class="secondary" id="lesson-ai" onclick="completeLesson('ai')">Mark as completed · +20 XP</button></article>
+      <article class="feature-card learning-card"><span>🚀</span><h3>Technology</h3><p>Explore modern and emerging technologies.</p><button class="secondary" id="lesson-technology" onclick="completeLesson('technology')">Mark as completed · +20 XP</button></article>
     </div>
+    <p class="notice">XP is awarded once per topic when you confirm that you have completed its learning activity.</p>
   </section>
 
   <!-- BRAIN ZONE -->
@@ -274,6 +289,15 @@
       <h1>👤 My Profile</h1>
     </div>
 
+    <div class="panel xp-profile-card">
+      <div class="xp-topline"><span>⭐ NEXORA LEVEL</span><strong id="profile-level">Level 1</strong></div>
+      <div class="xp-total"><strong id="profile-xp">0</strong><span> XP</span></div>
+      <div class="xp-track"><span id="profile-xp-bar"></span></div>
+      <p id="profile-xp-next" class="xp-caption">0 / 100 XP to next level</p>
+      <h3>Progress History</h3>
+      <div id="xp-history" class="xp-history"><p>Your XP journey will appear here.</p></div>
+    </div>
+
     <div class="panel">
       <label for="nickname">Display nickname</label>
       <input id="nickname" maxlength="24" placeholder="Choose a nickname">
@@ -304,16 +328,12 @@
         <option value="hi">हिन्दी</option>
       </select>
 
-      <h3>Welcome Voice</h3>
-      <button class="secondary" id="sound-toggle" onclick="toggleSound()">Welcome Voice: OFF</button>
-      <button class="secondary" onclick="playWelcome()">▶ Test Voice</button>
-
       <h3>Session</h3>
       <button class="outline" onclick="logout()">Sign Out</button>
 
       <h3>About NEXORA</h3>
       <p>Explore Beyond Tomorrow.</p>
-      <p>Version 2.1 Preview</p>
+      <p>Version 2.2 Preview · Voice-free welcome experience</p>
     </div>
   </section>
 
