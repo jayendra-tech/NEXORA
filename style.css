@@ -709,3 +709,35 @@ footer {
   .splash-welcome p { letter-spacing: 0; }
   .xp-history-item { font-size: 12px; }
 }
+
+
+/* MODULE 1 FOUNDATION POLISH */
+html { min-height: 100%; }
+body { overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom); }
+#app { min-height: 70vh; }
+#splash { min-height: 100svh; min-height: 100dvh; }
+.bottom-nav { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.bottom-nav button { min-width: 54px; border-radius: 12px; transition: color .2s, background .2s, transform .2s; }
+.bottom-nav button.active,
+.bottom-nav button[aria-current="page"] {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(57,135,255,.24), rgba(152,92,255,.22));
+}
+body.light .bottom-nav button.active,
+body.light .bottom-nav button[aria-current="page"] { color: #245fc4; }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #8abaff;
+  outline-offset: 3px;
+}
+button:disabled { cursor: not-allowed; }
+.noscript-message {
+  position: fixed; inset: 15px 15px auto; z-index: 2000;
+  padding: 16px; border-radius: 12px; background: #fff0d8;
+  color: #512d00; font-weight: 700;
+}
+@media (max-width: 360px) {
+  .splash-logo { letter-spacing: 4px; }
+  .splash-tagline { font-size: 9px; letter-spacing: 1.5px; }
+  .bottom-nav button { min-width: 48px; font-size: 17px; }
+  .bottom-nav small { font-size: 9px; }
+}
