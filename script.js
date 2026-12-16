@@ -12,7 +12,8 @@ const KEY = {
   sound: "nexora_sound",
   nickname: "nexora_nickname",
   session: "nexora_session",
-  ideas: "nexora_ideas"
+  ideas: "nexora_ideas",
+  xp: "nexora_xp"
 };
 
 let memorySequence = [];
@@ -21,6 +22,10 @@ let memoryLevel = 0;
 let logicIndex = 0;
 let quizIndex = 0;
 let wordIndex = 0;
+let numberIndex = 0;
+let numberTarget = 0;
+const XP_REWARDS = { daily: 10, game: 15, lesson: 20 };
+const LEVEL_STEP = 100;
 
 /* ---------- NAVIGATION ---------- */
 
@@ -53,6 +58,7 @@ function showPage(id) {
   });
 
   if (id === "home") updateGreeting();
+  if (["home", "profile", "learning"].includes(id)) renderXP();
 
   window.scrollTo(0, 0);
 }
@@ -93,10 +99,8 @@ function enterGuest() {
   showPage("home");
   renderIdeas();
   updateGreeting();
-
-  if (localStorage.getItem(KEY.sound) !== "off") {
-    setTimeout(playWelcome, 600);
-  }
+  awardDailyXP();
+  renderXP();
 }
 
 function logout() {
@@ -162,38 +166,132 @@ function changeLanguage(value) {
   alert("Language preference saved. Full translations are coming later.");
 }
 
-/* ---------- VOICE ---------- */
+/* ---------- XP & LEVEL SYSTEM ---------- */
 
-function toggleSound() {
-  const old = localStorage.getItem(KEY.sound) !== "off";
-  const next = old ? "off" : "on";
-
-  localStorage.setItem(KEY.sound, next);
-
-  if ($("sound-toggle")) {
-    $("sound-toggle").textContent =
-      next === "on" ? "Welcome Voice: ON" : "Welcome Voice: OFF";
+function getXPData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY.xp));
+    return {
+      total: Number(saved?.total) || 0,
+      completedGames: Array.isArray(saved?.completedGames) ? saved.completedGames : [],
+      completedLessons: Array.isArray(saved?.completedLessons) ? saved.completedLessons : [],
+      history: Array.isArray(saved?.history) ? saved.history : [],
+      lastDaily: saved?.lastDaily || ""
+    };
+  } catch {
+    return { total: 0, completedGames: [], completedLessons: [], history: [], lastDaily: "" };
   }
 }
 
-function playWelcome() {
-  if (localStorage.getItem(KEY.sound) === "off") return;
-  if (!("speechSynthesis" in window)) return;
+function saveXPData(data) {
+  localStorage.setItem(KEY.xp, JSON.stringify(data));
+}
 
-  speechSynthesis.cancel();
+function addXP(amount, label) {
+  const data = getXPData();
+  data.total += amount;
+  data.history.unshift({
+    label,
+    amount,
+    date: new Date().toLocaleString()
+  });
+  data.history = data.history.slice(0, 40);
+  saveXPData(data);
+  renderXP();
+}
 
-  const language = localStorage.getItem(KEY.language) || "en";
+function awardDailyXP() {
+  const data = getXPData();
+  const now = new Date();
+  const today = now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+  if (data.lastDaily === today) return;
+  data.lastDaily = today;
+  data.total += XP_REWARDS.daily;
+  data.history.unshift({ label: "Daily login bonus", amount: XP_REWARDS.daily, date: new Date().toLocaleString() });
+  data.history = data.history.slice(0, 40);
+  saveXPData(data);
+  renderXP();
+}
 
-  const message = language === "hi"
-    ? "नेक्सोरा में आपका स्वागत है। भविष्य की खोज करें।"
-    : "Welcome to NEXORA. Explore Beyond Tomorrow.";
+function completeGame(gameName) {
+  const data = getXPData();
+  if (data.completedGames.includes(gameName)) {
+    feedback("Game completed! XP for this game was already collected.");
+    return;
+  }
+  data.completedGames.push(gameName);
+  data.total += XP_REWARDS.game;
+  data.history.unshift({ label: gameName + " completed", amount: XP_REWARDS.game, date: new Date().toLocaleString() });
+  data.history = data.history.slice(0, 40);
+  saveXPData(data);
+  renderXP();
+  feedback("Game completed! +" + XP_REWARDS.game + " XP earned.");
+}
 
-  const speech = new SpeechSynthesisUtterance(message);
+function completeLesson(lessonId) {
+  const data = getXPData();
+  if (data.completedLessons.includes(lessonId)) return;
+  data.completedLessons.push(lessonId);
+  data.total += XP_REWARDS.lesson;
+  data.history.unshift({ label: lessonId.toUpperCase() + " learning completed", amount: XP_REWARDS.lesson, date: new Date().toLocaleString() });
+  data.history = data.history.slice(0, 40);
+  saveXPData(data);
+  renderXP();
+  updateLessonButtons();
+}
 
-  speech.lang = language === "hi" ? "hi-IN" : "en-US";
-  speech.rate = 0.9;
+function renderXP() {
+  const data = getXPData();
+  const level = Math.floor(data.total / LEVEL_STEP) + 1;
+  const currentLevelXP = data.total % LEVEL_STEP;
+  const percent = currentLevelXP;
+  const values = [
+    ["home-xp", "home-level", "home-xp-bar", "home-xp-next"],
+    ["profile-xp", "profile-level", "profile-xp-bar", "profile-xp-next"]
+  ];
 
-  speechSynthesis.speak(speech);
+  values.forEach(([totalId, levelId, barId, nextId]) => {
+    if ($(totalId)) $(totalId).textContent = data.total;
+    if ($(levelId)) $(levelId).textContent = "Level " + level;
+    if ($(barId)) $(barId).style.width = percent + "%";
+    if ($(nextId)) $(nextId).textContent =
+      currentLevelXP + " / " + LEVEL_STEP + " XP to Level " + (level + 1);
+  });
+
+  const history = $("xp-history");
+  if (history) {
+    history.replaceChildren();
+    if (!data.history.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "Your XP journey will appear here.";
+      history.appendChild(empty);
+    } else {
+      data.history.slice(0, 12).forEach(item => {
+        const row = document.createElement("div");
+        row.className = "xp-history-item";
+        const label = document.createElement("span");
+        label.textContent = item.label + " · " + item.date;
+        const amount = document.createElement("strong");
+        amount.textContent = "+" + item.amount + " XP";
+        row.append(label, amount);
+        history.appendChild(row);
+      });
+    }
+  }
+  updateLessonButtons();
+}
+
+function updateLessonButtons() {
+  const completed = getXPData().completedLessons;
+  ["coding", "science", "ai", "technology"].forEach(id => {
+    const button = $("lesson-" + id);
+    if (!button) return;
+    const done = completed.includes(id);
+    button.disabled = done;
+    button.textContent = done ? "✓ Completed · XP collected" : "Mark as completed · +20 XP";
+  });
 }
 
 /* ---------- IDEAS BOARD ---------- */
@@ -355,8 +453,14 @@ function showMemoryButtons() {
       memoryInput.push(n);
 
       if (memoryInput.length === memorySequence.length) {
-        feedback("Correct! Next level.");
-        setTimeout(nextMemory, 900);
+        if (memoryLevel >= 5) {
+          completeGame("Memory Game");
+          question("Memory Game completed!");
+          $("game-choices").replaceChildren();
+        } else {
+          feedback("Correct! Next level.");
+          setTimeout(nextMemory, 900);
+        }
       }
     });
   }
@@ -378,7 +482,7 @@ function startLogic() {
 function showLogic() {
   if (logicIndex >= logicQuestions.length) {
     question("Puzzle completed!");
-    feedback("Great logical thinking!");
+    completeGame("Logic Puzzle");
     return;
   }
 
@@ -402,20 +506,29 @@ function showLogic() {
 /* ---------- NUMBER CHALLENGE ---------- */
 
 function startNumber() {
+  numberIndex = 0;
+  showNumberQuestion();
+}
+
+function showNumberQuestion() {
+  if (numberIndex >= 5) {
+    question("Number Challenge completed!");
+    completeGame("Number Challenge");
+    return;
+  }
   const a = Math.floor(Math.random() * 20) + 1;
   const b = Math.floor(Math.random() * 20) + 1;
-  const answer = a + b;
-
-  question("Solve: " + a + " + " + b);
+  numberTarget = a + b;
+  question("Question " + (numberIndex + 1) + " of 5: Solve " + a + " + " + b);
   $("game-choices").replaceChildren();
-
-  [answer, answer + 2, answer - 2]
+  [numberTarget, numberTarget + 2, numberTarget - 2]
     .sort(() => Math.random() - 0.5)
     .forEach(option => {
       choice(String(option), () => {
-        if (option === answer) {
-          feedback("Excellent! Correct answer.");
-          setTimeout(startNumber, 1000);
+        if (option === numberTarget) {
+          numberIndex++;
+          feedback("Correct!");
+          setTimeout(showNumberQuestion, 650);
         } else {
           feedback("Try again!");
         }
@@ -442,7 +555,7 @@ function startQuiz() {
 function showQuiz() {
   if (quizIndex >= quiz.length) {
     question("Quiz completed!");
-    feedback("Congratulations!");
+    completeGame("Quiz Challenge");
     return;
   }
 
@@ -480,7 +593,7 @@ function startWord() {
 function showWord() {
   if (wordIndex >= words.length) {
     question("Word Puzzle completed!");
-    feedback("Well done!");
+    completeGame("Word Puzzle");
     return;
   }
 
@@ -519,15 +632,7 @@ function initializeNexora() {
   }
 
   if ($("settings-language")) {
-    $("settings-language").value =
-      localStorage.getItem(KEY.language) || "en";
-  }
-
-  if ($("sound-toggle")) {
-    $("sound-toggle").textContent =
-      localStorage.getItem(KEY.sound) === "off"
-        ? "Welcome Voice: OFF"
-        : "Welcome Voice: ON";
+    $("settings-language").value = localStorage.getItem(KEY.language) || "en";
   }
 
   if ($("nickname")) {
@@ -535,22 +640,37 @@ function initializeNexora() {
   }
 
   renderIdeas();
+  renderXP();
 
-  // Make app visible behind the splash screen
+  // Keep the app ready behind the cinematic intro.
   $("app")?.classList.remove("hidden");
 
-  // Slower, longer welcome experience
-  setTimeout(() => {
-    $("splash")?.classList.add("hidden");
+  const finishWelcome = () => {
+    $("splash")?.classList.add("fade-away");
+    setTimeout(() => {
+      $("splash")?.classList.add("hidden");
+      if (localStorage.getItem(KEY.session) === "guest") {
+        showPage("home");
+        awardDailyXP();
+      } else if (localStorage.getItem(KEY.country)) {
+        showPage("login");
+      } else {
+        showPage("welcome");
+      }
+      renderXP();
+    }, 750);
+  };
 
-    if (localStorage.getItem(KEY.session) === "guest") {
-      showPage("home");
-    } else if (localStorage.getItem(KEY.country)) {
-      showPage("login");
-    } else {
-      showPage("welcome");
+  // Phase 1: logo splash. Phase 2: written welcome, no speech/audio.
+  setTimeout(() => {
+    const splash = $("splash");
+    const welcome = document.querySelector(".splash-welcome");
+    if (splash && welcome) {
+      splash.classList.add("show-welcome");
+      welcome.classList.remove("hidden");
     }
-  }, 4500);
+    setTimeout(finishWelcome, 1750);
+  }, 2300);
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("./service-worker.js")
