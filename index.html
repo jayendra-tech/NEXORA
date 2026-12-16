@@ -13,7 +13,7 @@
 
 <body>
 
-<div id="splash" aria-label="NEXORA loading">
+<div id="splash" role="status" aria-label="NEXORA is loading">
   <div class="splash-core">
     <div class="splash-star">✦</div>
     <div class="splash-logo">NEXORA</div>
@@ -338,15 +338,17 @@
   </section>
 
   <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav">
-    <button onclick="showPage('home')">⌂<small>Home</small></button>
-    <button onclick="showPage('ai')">🤖<small>AI</small></button>
-    <button onclick="showPage('space')">🌌<small>Space</small></button>
-    <button onclick="showPage('learning')">📚<small>Learn</small></button>
-    <button onclick="showPage('brain')">🧠<small>Brain</small></button>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" data-page="home" onclick="showPage('home')" aria-label="Home">⌂<small>Home</small></button>
+    <button type="button" data-page="ai" onclick="showPage('ai')" aria-label="AI Zone">🤖<small>AI</small></button>
+    <button type="button" data-page="space" onclick="showPage('space')" aria-label="Space Zone">🌌<small>Space</small></button>
+    <button type="button" data-page="learning" onclick="showPage('learning')" aria-label="Learning Zone">📚<small>Learn</small></button>
+    <button type="button" data-page="brain" onclick="showPage('brain')" aria-label="Brain Zone">🧠<small>Brain</small></button>
   </nav>
 
 </main>
+
+<noscript><div class="noscript-message">NEXORA needs JavaScript enabled to run. Please enable JavaScript and reload this page.</div></noscript>
 
 <footer id="footer" class="hidden">
   NEXORA © 2026 · EXPLORE BEYOND TOMORROW
@@ -354,4 +356,4 @@
 
 <script src="script.js" defer></script>
 </body>
-          </html>
+</html>
