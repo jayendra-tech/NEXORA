@@ -1,359 +1,1463 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d20">
-<meta name="description" content="NEXORA — Explore Beyond Tomorrow">
-<title>NEXORA | Explore Beyond Tomorrow</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d20">
+  <meta name="description" content="NEXORA — Explore Beyond Tomorrow">
+  <meta name="application-name" content="NEXORA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<link rel="stylesheet" href="style.css">
-<link rel="manifest" href="manifest.json">
+  <title>NEXORA | Explore Beyond Tomorrow</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+
+  <meta name="color-scheme" content="dark light">
 </head>
 
 <body>
 
-<div id="splash" role="status" aria-label="NEXORA is loading">
+<!-- =====================================
+     1. SPLASH SCREEN
+===================================== -->
+
+<div id="splash" aria-label="NEXORA loading">
+
   <div class="splash-core">
     <div class="splash-star">✦</div>
     <div class="splash-logo">NEXORA</div>
     <div class="splash-tagline">EXPLORE BEYOND TOMORROW</div>
     <div class="loader"><span></span></div>
   </div>
+
   <div class="splash-welcome hidden" aria-live="polite">
     <div class="welcome-orbit">✦</div>
     <h1>WELCOME TO <span>NEXORA</span></h1>
     <p>Explore AI • Discover Space • Learn • Create</p>
   </div>
+
 </div>
 
+
+<!-- =====================================
+     2. APP HEADER
+===================================== -->
+
 <header id="header" class="hidden">
-  <a class="brand" href="#" onclick="showPage('home')">NEXORA<span>.</span></a>
-  <button class="settings-button" onclick="showPage('settings')">⚙</button>
+
+  <a class="brand" href="#" onclick="showPage('home'); return false;">
+    NEXORA<span>.</span>
+  </a>
+
+  <div class="header-actions">
+    <button class="icon-button" onclick="showPage('profile')" aria-label="Profile">
+      👤
+    </button>
+
+    <button class="settings-button" onclick="showPage('settings')" aria-label="Settings">
+      ⚙
+    </button>
+  </div>
+
 </header>
+
+
+<!-- =====================================
+     3. MAIN APPLICATION
+===================================== -->
 
 <main id="app" class="hidden">
 
-  <!-- WELCOME -->
-  <section id="welcome" class="page">
-    <div class="hero">
-      <span class="eyebrow">WELCOME TO YOUR UNIVERSE</span>
-      <h1>Explore Beyond Tomorrow.</h1>
-      <p>Discover technology, explore space, learn new skills and challenge your mind.</p>
-      <button class="primary" onclick="showPage('setup')">Begin Your Journey →</button>
+
+<!-- WELCOME PAGE -->
+
+<section id="welcome" class="page">
+
+  <div class="hero">
+
+    <span class="eyebrow">WELCOME TO YOUR UNIVERSE</span>
+
+    <h1>Explore Beyond Tomorrow.</h1>
+
+    <p>
+      Discover technology, explore space, learn new skills
+      and challenge your mind.
+    </p>
+
+    <button class="primary" onclick="showPage('setup')">
+      Begin Your Journey →
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- COUNTRY AND LANGUAGE SETUP -->
+
+<section id="setup" class="page hidden">
+
+  <div class="section-heading">
+    <span class="eyebrow">PERSONALIZE YOUR EXPERIENCE</span>
+    <h1>Let's get started.</h1>
+    <p>Choose your country and preferred language.</p>
+  </div>
+
+  <div class="panel">
+
+    <label for="country">Country</label>
+
+    <input
+      id="country"
+      list="country-list"
+      placeholder="Search your country"
+    >
+
+    <datalist id="country-list">
+      <option value="India">
+      <option value="United States">
+      <option value="United Kingdom">
+      <option value="Canada">
+      <option value="Australia">
+      <option value="Germany">
+      <option value="France">
+      <option value="Japan">
+      <option value="Nepal">
+      <option value="Bangladesh">
+      <option value="Singapore">
+      <option value="Brazil">
+      <option value="South Africa">
+      <option value="New Zealand">
+    </datalist>
+
+    <label for="language">Language</label>
+
+    <select id="language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+
+    <button class="primary full" onclick="saveSetup()">
+      Continue →
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- LOGIN PAGE -->
+
+<section id="login" class="page hidden">
+
+  <div class="panel login-panel">
+
+    <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+
+    <h1>Welcome aboard.</h1>
+
+    <p>Choose how you want to explore NEXORA.</p>
+
+    <button class="primary full" onclick="showAuthNotice()">
+      Continue with Google
+    </button>
+
+    <button class="secondary full" onclick="showAuthNotice()">
+      Continue with Mobile
+    </button>
+
+    <button class="outline full" onclick="enterGuest()">
+      Explore as Guest
+    </button>
+
+    <p class="notice">
+      Account authentication will require secure backend setup.
+      Never enter passwords or OTPs in an unconnected demo.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     4. HOME DASHBOARD
+===================================== -->
+
+<section id="home" class="page hidden">
+
+  <div class="hero home-hero">
+
+    <span class="eyebrow">NEXORA 3.0</span>
+
+    <h1 id="home-greeting">
+      Your Universe. Your Discovery.
+    </h1>
+
+    <p>One platform. Infinite possibilities.</p>
+
+  </div>
+
+
+  <!-- XP CARD -->
+
+  <div class="panel xp-home-card">
+
+    <div class="xp-topline">
+      <span>⭐ YOUR PROGRESS</span>
+      <strong id="home-level">Level 1</strong>
     </div>
-  </section>
 
-  <!-- COUNTRY AND LANGUAGE -->
-  <section id="setup" class="page hidden">
-    <div class="section-heading">
-      <span class="eyebrow">PERSONALIZE YOUR EXPERIENCE</span>
-      <h1>Let's get started.</h1>
-      <p>Choose your country and preferred language.</p>
+    <div class="xp-total">
+      <strong id="home-xp">0</strong>
+      <span> XP</span>
     </div>
 
-    <div class="panel">
-      <label for="country">Country</label>
-      <input id="country" list="country-list" placeholder="Search your country">
-
-      <datalist id="country-list">
-        <option value="India">
-        <option value="United States">
-        <option value="United Kingdom">
-        <option value="Canada">
-        <option value="Australia">
-        <option value="Germany">
-        <option value="France">
-        <option value="Japan">
-        <option value="Nepal">
-        <option value="Bangladesh">
-        <option value="Singapore">
-        <option value="Brazil">
-        <option value="South Africa">
-        <option value="New Zealand">
-      </datalist>
-
-      <label for="language">Language</label>
-      <select id="language">
-        <option value="en">English</option>
-        <option value="hi">हिन्दी</option>
-      </select>
-
-      <button class="primary full" onclick="saveSetup()">Continue →</button>
-    </div>
-  </section>
-
-  <!-- LOGIN -->
-  <section id="login" class="page hidden">
-    <div class="panel login-panel">
-      <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
-      <h1>Welcome aboard.</h1>
-      <p>Choose how you want to explore NEXORA.</p>
-
-      <button class="primary full" onclick="showAuthNotice()">Continue with Google</button>
-      <button class="secondary full" onclick="showAuthNotice()">Continue with Mobile</button>
-      <button class="outline full" onclick="enterGuest()">Explore as Guest</button>
-
-      <p class="notice">Preview version: real account authentication and OTP are not connected yet. Never enter passwords or OTPs in this demo.</p>
-    </div>
-  </section>
-
-  <!-- HOME -->
-  <section id="home" class="page hidden">
-    <div class="hero home-hero">
-      <span class="eyebrow">NEXORA 2.1</span>
-      <h1 id="home-greeting">Your Universe. Your Discovery.</h1>
-      <p>One platform. Infinite possibilities.</p>
+    <div class="xp-track">
+      <span id="home-xp-bar"></span>
     </div>
 
-    <div class="panel xp-home-card">
-      <div class="xp-topline"><span>⭐ YOUR PROGRESS</span><strong id="home-level">Level 1</strong></div>
-      <div class="xp-total"><strong id="home-xp">0</strong><span> XP</span></div>
-      <div class="xp-track"><span id="home-xp-bar"></span></div>
-      <p id="home-xp-next" class="xp-caption">0 / 100 XP to next level</p>
-    </div>
+    <p id="home-xp-next" class="xp-caption">
+      0 / 100 XP to next level
+    </p>
 
-    <div class="section-heading">
-      <h2>Explore NEXORA</h2>
-      <p>Choose your next destination.</p>
-    </div>
+  </div>
+
+
+  <!-- DAILY CHALLENGE -->
+
+  <div class="panel daily-card">
+
+    <span class="eyebrow">DAILY CHALLENGE</span>
+
+    <h2>Today's Mission</h2>
+
+    <p id="daily-challenge-text">
+      Discover something new today!
+    </p>
+
+    <button class="secondary" onclick="completeDailyChallenge()">
+      Complete Challenge
+    </button>
+
+  </div>
+
+
+  <!-- MAIN ZONES -->
+
+  <div class="section-heading">
+
+    <h2>Explore NEXORA</h2>
+
+    <p>Choose your next destination.</p>
+
+  </div>
+
+
+  <div class="feature-grid">
+
+    <button class="feature-card" onclick="showPage('ai')">
+      <span>🤖</span>
+      <h3>AI Zone</h3>
+      <p>Explore Artificial Intelligence.</p>
+    </button>
+
+    <button class="feature-card" onclick="showPage('space')">
+      <span>🌌</span>
+      <h3>Space Zone</h3>
+      <p>Discover the universe.</p>
+    </button>
+
+    <button class="feature-card" onclick="showPage('learning')">
+      <span>📚</span>
+      <h3>Learning Zone</h3>
+      <p>Build new skills.</p>
+    </button>
+
+    <button class="feature-card" onclick="showPage('brain')">
+      <span>🧠</span>
+      <h3>Brain Zone</h3>
+      <p>Think, play and create.</p>
+    </button>
+
+    <button class="feature-card" onclick="showPage('community')">
+      <span>🌍</span>
+      <h3>Community</h3>
+      <p>Connect and share ideas.</p>
+    </button>
+
+    <button class="feature-card" onclick="showPage('profile')">
+      <span>👤</span>
+      <h3>My Profile</h3>
+      <p>Your achievements and progress.</p>
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     5. AI ZONE
+===================================== -->
+
+<section id="ai" class="page hidden">
+
+  <div class="section-heading">
+
+    <span class="eyebrow">INTELLIGENCE OF TOMORROW</span>
+
+    <h1>🤖 AI Zone</h1>
+
+    <p>Understand the technology shaping our world.</p>
+
+  </div>
+
+
+  <!-- AI INTRODUCTION -->
+
+  <article class="panel">
+
+    <h2>What is Artificial Intelligence?</h2>
+
+    <p>
+      Artificial Intelligence is technology that allows
+      computer systems to perform tasks such as recognizing
+      patterns, understanding language and making predictions.
+    </p>
+
+  </article>
+
+
+  <!-- AI TOPICS -->
+
+  <div class="section-heading">
+    <h2>Explore AI Topics</h2>
+  </div>
+
+  <div class="feature-grid">
+
+    <button class="feature-card" onclick="openAITopic('basics')">
+      <span>💡</span>
+      <h3>AI Basics</h3>
+      <p>Understand the fundamentals.</p>
+    </button>
+
+    <button class="feature-card" onclick="openAITopic('history')">
+      <span>📜</span>
+      <h3>History of AI</h3>
+      <p>Discover how AI developed.</p>
+    </button>
+
+    <button class="feature-card" onclick="openAITopic('types')">
+      <span>🧩</span>
+      <h3>Types of AI</h3>
+      <p>Explore different AI systems.</p>
+    </button>
+
+    <button class="feature-card" onclick="openAITopic('future')">
+      <span>🚀</span>
+      <h3>Future AI 2047</h3>
+      <p>Imagine tomorrow's technology.</p>
+    </button>
+
+    <button class="feature-card" onclick="openAITopic('uses')">
+      <span>🌐</span>
+      <h3>AI in Daily Life</h3>
+      <p>Discover real-world applications.</p>
+    </button>
+
+    <button class="feature-card" onclick="openAITopic('responsible')">
+      <span>🛡️</span>
+      <h3>Responsible AI</h3>
+      <p>Learn safe and ethical AI use.</p>
+    </button>
+
+  </div>
+
+
+  <!-- AI LEARNING ASSISTANT -->
+
+  <div class="panel">
+
+    <span class="eyebrow">AI LEARNING ASSISTANT</span>
+
+    <h2>Ask and Learn</h2>
+
+    <p>Explore concepts with simple explanations.</p>
+
+    <select id="ai-assistant-language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+
+    <textarea
+      id="ai-question"
+      placeholder="Ask an educational question..."
+    ></textarea>
+
+    <button class="primary full" onclick="askAIAssistant()">
+      Ask Question →
+    </button>
+
+    <div id="ai-answer" class="answer-box" aria-live="polite"></div>
+
+    <p class="notice">
+      AI responses require an AI service connection.
+    </p>
+
+  </div>
+
+
+  <!-- AI IMAGE CREATOR -->
+
+  <div class="panel">
+
+    <span class="eyebrow">CREATIVE TECHNOLOGY</span>
+
+    <h2>🎨 AI Image Creator</h2>
+
+    <p>Create educational and creative visual concepts.</p>
+
+    <textarea
+      id="image-prompt"
+      placeholder="Describe an educational image..."
+    ></textarea>
+
+    <button class="primary full" onclick="createAIImage()">
+      Create Image
+    </button>
+
+    <div id="image-result" class="image-result"></div>
+
+    <p class="notice">
+      Image generation requires an image service connection.
+    </p>
+
+  </div>
+
+
+  <!-- AI LAB -->
+
+  <div class="panel">
+
+    <span class="eyebrow">EXPERIMENT AND DISCOVER</span>
+
+    <h2>🧪 AI Lab</h2>
 
     <div class="feature-grid">
-      <button class="feature-card" onclick="showPage('ai')">
-        <span>🤖</span><h3>AI Zone</h3><p>Explore artificial intelligence.</p>
+
+      <button class="feature-card" onclick="openAILab('machine-learning')">
+        <span>📊</span>
+        <h3>Machine Learning</h3>
       </button>
 
-      <button class="feature-card" onclick="showPage('space')">
-        <span>🌌</span><h3>Space Zone</h3><p>Discover the universe.</p>
+      <button class="feature-card" onclick="openAILab('robotics')">
+        <span>🦾</span>
+        <h3>Robotics</h3>
       </button>
 
-      <button class="feature-card" onclick="showPage('learning')">
-        <span>📚</span><h3>Learning Zone</h3><p>Build new skills.</p>
+      <button class="feature-card" onclick="openAILab('neural-networks')">
+        <span>🧠</span>
+        <h3>Neural Networks</h3>
       </button>
 
-      <button class="feature-card" onclick="showPage('brain')">
-        <span>🧠</span><h3>Brain Zone</h3><p>Think, play and create.</p>
-      </button>
-
-      <button class="feature-card" onclick="showPage('community')">
-        <span>🌍</span><h3>Community</h3><p>Discover the future community.</p>
-      </button>
-
-      <button class="feature-card" onclick="showPage('profile')">
-        <span>👤</span><h3>My Profile</h3><p>Your local profile.</p>
-      </button>
-    </div>
-  </section>
-
-  <!-- AI ZONE -->
-  <section id="ai" class="page hidden">
-    <div class="section-heading">
-      <span class="eyebrow">INTELLIGENCE OF TOMORROW</span>
-      <h1>🤖 AI Zone</h1>
-      <p>Understand the technology shaping our world.</p>
     </div>
 
-    <article class="panel">
-      <h2>What is Artificial Intelligence?</h2>
-      <p>Artificial Intelligence (AI) is technology that allows computer systems to perform tasks such as recognizing patterns, understanding language and making predictions.</p>
-    </article>
+    <div id="ai-lab-content"></div>
 
-    <article class="panel">
-      <h2>How does AI work?</h2>
-      <p>AI systems learn patterns from data using mathematical methods. They use those patterns to generate predictions, recommendations or responses.</p>
-    </article>
+  </div>
 
-    <article class="panel">
-      <h2>Where is AI used?</h2>
-      <ul>
-        <li>Education and learning support</li>
-        <li>Healthcare research</li>
-        <li>Language translation</li>
-        <li>Agriculture and weather analysis</li>
-        <li>Transport and scientific research</li>
-      </ul>
-    </article>
 
-    <article class="panel">
-      <h2>AI and Future Jobs</h2>
-      <p>AI can automate some tasks and create new kinds of work. Skills such as critical thinking, creativity, communication and programming will remain valuable.</p>
-    </article>
+  <!-- AI QUIZ -->
 
-    <article class="panel">
-      <h2>Risks and Misuse</h2>
-      <p>AI can produce incorrect information, affect privacy and help spread misinformation. Check important facts, protect personal information and use AI responsibly.</p>
-    </article>
-  </section>
+  <div class="panel">
 
-  <!-- SPACE ZONE -->
-  <section id="space" class="page hidden">
-    <div class="section-heading">
-      <span class="eyebrow">BEYOND OUR WORLD</span>
-      <h1>🌌 Space Zone</h1>
-      <p>Explore planets, stars and galaxies.</p>
-    </div>
+    <h2>AI Knowledge Quiz</h2>
+
+    <p>Test your understanding of Artificial Intelligence.</p>
+
+    <button class="primary" onclick="startAIQuiz()">
+      Start AI Quiz
+    </button>
+
+    <div id="ai-quiz-area"></div>
+
+  </div>
+
+
+  <!-- AI GLOSSARY -->
+
+  <div class="panel">
+
+    <h2>📖 AI Glossary</h2>
+
+    <input
+      id="ai-glossary-search"
+      type="search"
+      placeholder="Search AI terms..."
+      oninput="searchAIGlossary()"
+    >
+
+    <div id="ai-glossary-list"></div>
+
+  </div>
+
+
+  <div class="panel">
+
+    <h2>✨ AI Fact of the Day</h2>
+
+    <p id="ai-daily-fact">
+      Artificial Intelligence is used in many areas of modern life.
+    </p>
+
+    <button class="secondary" onclick="nextAIFact()">
+      Next Fact
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     6. SPACE ZONE
+===================================== -->
+
+<section id="space" class="page hidden">
+
+  <div class="section-heading">
+
+    <span class="eyebrow">BEYOND OUR WORLD</span>
+
+    <h1>🌌 Space Zone</h1>
+
+    <p>Explore planets, stars, galaxies and space missions.</p>
+
+  </div>
+
+
+  <!-- SOLAR SYSTEM -->
+
+  <div class="panel">
+
+    <h2>☀️ Solar System</h2>
+
+    <p>Explore the eight planets of our solar system.</p>
 
     <div class="feature-grid">
-      <article class="feature-card"><span>☿</span><h3>Mercury</h3><p>The closest planet to the Sun.</p></article>
-      <article class="feature-card"><span>♀</span><h3>Venus</h3><p>The hottest planet in our solar system.</p></article>
-      <article class="feature-card"><span>🌍</span><h3>Earth</h3><p>Our home planet.</p></article>
-      <article class="feature-card"><span>🔴</span><h3>Mars</h3><p>Known as the Red Planet.</p></article>
-      <article class="feature-card"><span>🟠</span><h3>Jupiter</h3><p>The largest planet.</p></article>
-      <article class="feature-card"><span>🪐</span><h3>Saturn</h3><p>Famous for its rings.</p></article>
-      <article class="feature-card"><span>🔵</span><h3>Uranus</h3><p>An ice giant.</p></article>
-      <article class="feature-card"><span>🔵</span><h3>Neptune</h3><p>A distant ice giant.</p></article>
+
+      <button class="feature-card" onclick="openPlanet('mercury')">
+        <span>☿</span>
+        <h3>Mercury</h3>
+        <p>Closest planet to the Sun.</p>
+      </button>
+
+      <button class="feature-card" onclick="openPlanet('venus')">
+        <span>♀</span>
+        <h3>Venus</h3>
+        <p>The hottest planet.</p>
+      </button>
+
+      <button class="feature-card" onclick="openPlanet('earth')">
+        <span>🌍</span>
+        <h3>Earth</h3>
+        <p>Our home planet.</p>
+      </button>
+
+      <button class="feature-card" onclick="openPlanet('mars')">
+        <span>🔴</span>
+        <h3>Mars</h3>
+        <p>The Red Planet.</p>
+      </button>
+
+      <button class="feature-card" onclick="openPlanet('jupiter')">
+        <span>🟠</span>
+        <h3>Jupiter</h3>
+        <p>The largest planet.</p>
+      </button>
+
+      <button class="feature-card" onclick="openPlanet('saturn')">
+        <span>🪐</span>
+        <h3>Saturn</h3>
+        <p>Famous for its rings.</p>
+      </button>
+
+      <button class="feature-card" onclick="openPlanet('uranus')">
+        <span>🔵</span>
+        <h3>Uranus</h3>
+        <p>An ice giant.</p>
+      </button>
+
+      <button class="feature-card" onclick="openPlanet('neptune')">
+        <span>🔵</span>
+        <h3>Neptune</h3>
+        <p>A distant ice giant.</p>
+      </button>
+
     </div>
 
-    <article class="panel">
-      <h2>Beyond the Solar System</h2>
-      <p>Explore galaxies, nebulae, black holes, stars and discoveries from space missions.</p>
-    </article>
-  </section>
+  </div>
 
-  <!-- LEARNING ZONE -->
-  <section id="learning" class="page hidden">
-    <div class="section-heading">
-      <span class="eyebrow">LEARN SOMETHING NEW</span>
-      <h1>📚 Learning Zone</h1>
-      <p>Knowledge is your greatest tool.</p>
+
+  <!-- SPACE EXPLORATION -->
+
+  <div class="section-heading">
+    <h2>Explore the Universe</h2>
+  </div>
+
+  <div class="feature-grid">
+
+    <button class="feature-card" onclick="openSpaceTopic('sun-moon')">
+      <span>☀️</span>
+      <h3>Sun & Moon</h3>
+    </button>
+
+    <button class="feature-card" onclick="openSpaceTopic('stars')">
+      <span>⭐</span>
+      <h3>Stars</h3>
+    </button>
+
+    <button class="feature-card" onclick="openSpaceTopic('galaxies')">
+      <span>🌌</span>
+      <h3>Galaxies</h3>
+    </button>
+
+    <button class="feature-card" onclick="openSpaceTopic('black-holes')">
+      <span>🕳️</span>
+      <h3>Black Holes</h3>
+    </button>
+
+    <button class="feature-card" onclick="openSpaceTopic('nebulae')">
+      <span>☁️</span>
+      <h3>Nebulae</h3>
+    </button>
+
+    <button class="feature-card" onclick="openSpaceTopic('missions')">
+      <span>🚀</span>
+      <h3>Space Missions</h3>
+    </button>
+
+  </div>
+
+
+  <!-- SPACE AGENCIES -->
+
+  <div class="panel">
+
+    <h2>Space Agencies</h2>
+
+    <button class="secondary full" onclick="openSpaceTopic('isro')">
+      🇮🇳 ISRO
+    </button>
+
+    <button class="secondary full" onclick="openSpaceTopic('nasa')">
+      🚀 NASA
+    </button>
+
+  </div>
+
+
+  <!-- SPACE ASSISTANT -->
+
+  <div class="panel">
+
+    <h2>🔭 Space Learning Assistant</h2>
+
+    <textarea
+      id="space-question"
+      placeholder="Ask something about space..."
+    ></textarea>
+
+    <button class="primary full" onclick="askSpaceAssistant()">
+      Ask Question
+    </button>
+
+    <div id="space-answer" aria-live="polite"></div>
+
+  </div>
+
+
+  <!-- SPACE DICTIONARY -->
+
+  <div class="panel">
+
+    <h2>📖 Space Dictionary</h2>
+
+    <input
+      id="space-search"
+      type="search"
+      placeholder="Search space terms..."
+      oninput="searchSpaceDictionary()"
+    >
+
+    <div id="space-dictionary-list"></div>
+
+  </div>
+
+
+  <!-- SPACE CHALLENGE -->
+
+  <div class="panel">
+
+    <h2>🌠 Space Challenge</h2>
+
+    <p id="space-daily-challenge">
+      Discover a new space fact today.
+    </p>
+
+    <button class="primary" onclick="completeSpaceChallenge()">
+      Complete Challenge
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     7. LEARNING ZONE
+===================================== -->
+
+<section id="learning" class="page hidden">
+
+  <div class="section-heading">
+
+    <span class="eyebrow">LEARN SOMETHING NEW</span>
+
+    <h1>📚 Learning Zone</h1>
+
+    <p>Knowledge is your greatest tool.</p>
+
+  </div>
+
+
+  <!-- LEARNING CATEGORIES -->
+
+  <div class="feature-grid">
+
+    <button class="feature-card" onclick="openLearningCategory('coding')">
+      <span>💻</span>
+      <h3>Coding</h3>
+      <p>HTML, CSS and JavaScript.</p>
+    </button>
+
+    <button class="feature-card" onclick="openLearningCategory('science')">
+      <span>🔬</span>
+      <h3>Science</h3>
+      <p>Physics, Chemistry and Biology.</p>
+    </button>
+
+    <button class="feature-card" onclick="openLearningCategory('ai')">
+      <span>🤖</span>
+      <h3>AI Learning</h3>
+      <p>Artificial Intelligence basics.</p>
+    </button>
+
+    <button class="feature-card" onclick="openLearningCategory('technology')">
+      <span>⚙️</span>
+      <h3>Technology</h3>
+      <p>Robotics and future technology.</p>
+    </button>
+
+  </div>
+
+
+  <!-- TOPIC LESSONS -->
+
+  <div class="panel">
+
+    <h2>📖 Topic-wise Lessons</h2>
+
+    <select id="learning-subject" onchange="loadLearningTopics()">
+      <option value="coding">Coding</option>
+      <option value="science">Science</option>
+      <option value="ai">Artificial Intelligence</option>
+      <option value="technology">Technology</option>
+    </select>
+
+    <div id="learning-topics"></div>
+
+  </div>
+
+
+  <!-- LEARNING CONTENT -->
+
+  <div id="lesson-area" class="panel hidden">
+
+    <h2 id="lesson-title">Lesson</h2>
+
+    <div id="lesson-content"></div>
+
+    <button class="primary" onclick="completeCurrentLesson()">
+      Complete Lesson · +20 XP
+    </button>
+
+  </div>
+
+
+  <!-- LEARNING ASSISTANT -->
+
+  <div class="panel">
+
+    <h2>🎓 Learning Assistant</h2>
+
+    <select id="learning-level">
+      <option value="beginner">Beginner</option>
+      <option value="school">School Level</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+    </select>
+
+    <select id="learning-language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+
+    <textarea
+      id="learning-question"
+      placeholder="What do you want to learn?"
+    ></textarea>
+
+    <button class="primary full" onclick="askLearningAssistant()">
+      Explain This Topic
+    </button>
+
+    <div id="learning-answer" aria-live="polite"></div>
+
+  </div>
+
+
+  <!-- PRACTICE -->
+
+  <div class="panel">
+
+    <h2>✍️ Practice Zone</h2>
+
+    <p>Practice what you have learned.</p>
+
+    <button class="primary" onclick="startLearningQuiz()">
+      Start Practice Quiz
+    </button>
+
+    <div id="learning-quiz-area"></div>
+
+  </div>
+
+
+  <!-- LEARNING DICTIONARY -->
+
+  <div class="panel">
+
+    <h2>📘 Learning Dictionary</h2>
+
+    <input
+      id="learning-dictionary-search"
+      type="search"
+      placeholder="Search a word..."
+      oninput="searchLearningDictionary()"
+    >
+
+    <div id="learning-dictionary-list"></div>
+
+  </div>
+
+
+  <!-- DAILY LEARNING CHALLENGE -->
+
+  <div class="panel">
+
+    <h2>🏆 Daily Learning Challenge</h2>
+
+    <p id="learning-daily-text">
+      Learn one new concept today.
+    </p>
+
+    <button class="secondary" onclick="completeLearningChallenge()">
+      Complete Challenge
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     8. BRAIN ZONE
+===================================== -->
+
+<section id="brain" class="page hidden">
+
+  <div class="section-heading">
+
+    <span class="eyebrow">THINK • CREATE • GROW</span>
+
+    <h1>🧠 Brain Zone</h1>
+
+    <p>Challenge your thinking and develop new ideas.</p>
+
+  </div>
+
+
+  <!-- BRAIN GAMES -->
+
+  <div class="section-heading">
+    <h2>Brain Games</h2>
+    <p>Choose a game and test your skills.</p>
+  </div>
+
+  <div class="feature-grid">
+
+    <button class="feature-card" onclick="startGame('memory')">
+      <span>🧩</span>
+      <h3>Memory Game</h3>
+      <p>Test your memory.</p>
+    </button>
+
+    <button class="feature-card" onclick="startGame('logic')">
+      <span>🔍</span>
+      <h3>Logic Puzzle</h3>
+      <p>Improve logical thinking.</p>
+    </button>
+
+    <button class="feature-card" onclick="startGame('number')">
+      <span>🔢</span>
+      <h3>Number Challenge</h3>
+      <p>Test mental maths.</p>
+    </button>
+
+    <button class="feature-card" onclick="startGame('quiz')">
+      <span>❓</span>
+      <h3>Quiz Challenge</h3>
+      <p>Test your knowledge.</p>
+    </button>
+
+    <button class="feature-card" onclick="startGame('word')">
+      <span>🔤</span>
+      <h3>Word Puzzle</h3>
+      <p>Improve vocabulary.</p>
+    </button>
+
+  </div>
+
+
+  <!-- GAME AREA -->
+
+  <div id="game-area" class="panel hidden">
+
+    <h2 id="game-title">Game</h2>
+
+    <p id="game-question"></p>
+
+    <div id="game-choices"></div>
+
+    <p id="game-feedback" aria-live="polite"></p>
+
+    <button class="secondary" onclick="closeGame()">
+      Close Game
+    </button>
+
+  </div>
+
+
+  <!-- GAME STATS -->
+
+  <div class="panel">
+
+    <h2>📊 Game Statistics</h2>
+
+    <p>Total Games: <strong id="games-played">0</strong></p>
+
+    <p>Best Score: <strong id="best-score">0</strong></p>
+
+    <div id="game-history"></div>
+
+  </div>
+
+
+  <!-- IDEAS BOARD -->
+
+  <div class="panel">
+
+    <h2>💡 Ideas Board</h2>
+
+    <p>Save your creative ideas and personal learning notes.</p>
+
+    <select id="idea-type">
+      <option>New Idea</option>
+      <option>My Progress</option>
+      <option>My Challenge</option>
+      <option>My Project</option>
+    </select>
+
+    <textarea
+      id="idea-text"
+      placeholder="Write your idea or progress..."
+    ></textarea>
+
+    <button class="primary" onclick="addIdea()">
+      Save Entry
+    </button>
+
+    <div id="idea-list"></div>
+
+    <p class="notice">
+      Ideas are stored locally on this device in the preview version.
+    </p>
+
+  </div>
+
+
+  <!-- ACHIEVEMENTS -->
+
+  <div class="panel">
+
+    <h2>🏅 Achievements</h2>
+
+    <div id="brain-achievements"></div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     9. COMMUNITY
+===================================== -->
+
+<section id="community" class="page hidden">
+
+  <div class="section-heading">
+
+    <span class="eyebrow">CONNECT • SHARE • DISCOVER</span>
+
+    <h1>🌍 Community</h1>
+
+    <p>A place for curious learners worldwide.</p>
+
+  </div>
+
+
+  <div class="panel">
+
+    <h2>Welcome to NEXORA Community</h2>
+
+    <p>
+      Share learning projects, exchange ideas,
+      discuss challenges and celebrate progress.
+    </p>
+
+    <p class="notice">
+      Community posting, likes, comments, messaging and
+      shared accounts require a secure backend and moderation.
+      These features will not be presented as live until connected.
+    </p>
+
+  </div>
+
+
+  <!-- COMMUNITY FEED -->
+
+  <div class="panel">
+
+    <h2>Community Feed</h2>
+
+    <div id="community-feed">
+
+      <p class="empty-state">
+        Community feed will appear here after backend setup.
+      </p>
+
     </div>
 
-    <div class="feature-grid">
-      <article class="feature-card learning-card"><span>💻</span><h3>Coding</h3><p>Begin with HTML, CSS, JavaScript and programming logic.</p><button class="secondary" id="lesson-coding" onclick="completeLesson('coding')">Mark as completed · +20 XP</button></article>
-      <article class="feature-card learning-card"><span>🔬</span><h3>Science</h3><p>Discover physics, chemistry and biology.</p><button class="secondary" id="lesson-science" onclick="completeLesson('science')">Mark as completed · +20 XP</button></article>
-      <article class="feature-card learning-card"><span>🤖</span><h3>AI Learning</h3><p>Understand AI concepts and responsible use.</p><button class="secondary" id="lesson-ai" onclick="completeLesson('ai')">Mark as completed · +20 XP</button></article>
-      <article class="feature-card learning-card"><span>🚀</span><h3>Technology</h3><p>Explore modern and emerging technologies.</p><button class="secondary" id="lesson-technology" onclick="completeLesson('technology')">Mark as completed · +20 XP</button></article>
-    </div>
-    <p class="notice">XP is awarded once per topic when you confirm that you have completed its learning activity.</p>
-  </section>
+  </div>
 
-  <!-- BRAIN ZONE -->
-  <section id="brain" class="page hidden">
-    <div class="section-heading">
-      <span class="eyebrow">THINK • CREATE • GROW</span>
-      <h1>🧠 Brain Zone</h1>
-      <p>Challenge your thinking and save your ideas.</p>
-    </div>
 
-    <div class="panel">
-      <h2>💡 Ideas Board</h2>
-      <select id="idea-type">
-        <option>New Idea</option>
-        <option>My Progress</option>
-        <option>My Challenge</option>
-      </select>
-      <textarea id="idea-text" placeholder="Write your idea or progress..."></textarea>
-      <button class="primary" onclick="addIdea()">Save Entry</button>
-      <div id="idea-list"></div>
-      <p class="notice">Ideas are saved locally on this device. They are not shared publicly.</p>
-    </div>
+  <!-- CREATE POST -->
 
-    <div class="section-heading"><h2>Brain Games</h2></div>
+  <div class="panel">
 
-    <div class="feature-grid">
-      <button class="feature-card" onclick="startGame('memory')"><span>🧩</span><h3>Memory Game</h3><p>Remember the pattern.</p></button>
-      <button class="feature-card" onclick="startGame('logic')"><span>🔍</span><h3>Logic Puzzle</h3><p>Find the missing number.</p></button>
-      <button class="feature-card" onclick="startGame('number')"><span>🔢</span><h3>Number Challenge</h3><p>Test your mental maths.</p></button>
-      <button class="feature-card" onclick="startGame('quiz')"><span>❓</span><h3>Quiz Challenge</h3><p>Test your knowledge.</p></button>
-      <button class="feature-card" onclick="startGame('word')"><span>🔤</span><h3>Word Puzzle</h3><p>Unscramble a word.</p></button>
-    </div>
+    <h2>Create a Post</h2>
 
-    <div id="game-area" class="panel hidden">
-      <h2 id="game-title">Game</h2>
-      <p id="game-question"></p>
-      <div id="game-choices"></div>
-      <p id="game-feedback" aria-live="polite"></p>
-      <button class="secondary" onclick="closeGame()">Close Game</button>
-    </div>
-  </section>
+    <textarea
+      id="community-post-text"
+      placeholder="Share a learning idea or project..."
+    ></textarea>
 
-  <!-- COMMUNITY -->
-  <section id="community" class="page hidden">
-    <div class="section-heading">
-      <span class="eyebrow">CONNECT • SHARE • DISCOVER</span>
-      <h1>🌍 Community</h1>
-      <p>A place designed for curious learners worldwide.</p>
-    </div>
+    <button class="primary" onclick="createCommunityPost()">
+      Publish Post
+    </button>
 
-    <article class="panel">
-      <h2>Coming in a future update</h2>
-      <p>Share learning projects, exchange ideas, discuss challenges and celebrate progress.</p>
-      <p class="notice">Community is currently a preview. Public posts, messaging and shared accounts require a secure backend, privacy controls and moderation.</p>
-    </article>
-  </section>
+    <p class="notice">
+      Publishing will become available after secure community setup.
+    </p>
 
-  <!-- PROFILE -->
-  <section id="profile" class="page hidden">
-    <div class="section-heading">
-      <span class="eyebrow">YOUR NEXORA SPACE</span>
-      <h1>👤 My Profile</h1>
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     10. PROFILE
+===================================== -->
+
+<section id="profile" class="page hidden">
+
+  <div class="section-heading">
+
+    <span class="eyebrow">YOUR NEXORA SPACE</span>
+
+    <h1>👤 My Profile</h1>
+
+    <p>Your learning journey and achievements.</p>
+
+  </div>
+
+
+  <!-- PROFILE PHOTO -->
+
+  <div class="panel profile-card">
+
+    <div class="profile-photo-area">
+
+      <img
+        id="profile-photo"
+        src=""
+        alt="Profile photo"
+        class="profile-photo hidden"
+      >
+
+      <div id="profile-avatar" class="profile-avatar">
+        👤
+      </div>
+
     </div>
 
-    <div class="panel xp-profile-card">
-      <div class="xp-topline"><span>⭐ NEXORA LEVEL</span><strong id="profile-level">Level 1</strong></div>
-      <div class="xp-total"><strong id="profile-xp">0</strong><span> XP</span></div>
-      <div class="xp-track"><span id="profile-xp-bar"></span></div>
-      <p id="profile-xp-next" class="xp-caption">0 / 100 XP to next level</p>
-      <h3>Progress History</h3>
-      <div id="xp-history" class="xp-history"><p>Your XP journey will appear here.</p></div>
+    <h2 id="profile-display-name">Explorer</h2>
+
+    <label for="profile-photo-input">Change Profile Photo</label>
+
+    <input
+      id="profile-photo-input"
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      onchange="uploadProfilePhoto(event)"
+    >
+
+    <button class="outline" onclick="removeProfilePhoto()">
+      Remove Photo
+    </button>
+
+    <p class="notice">
+      Use your own photo or a suitable avatar.
+      Avoid uploading private or sensitive images.
+    </p>
+
+  </div>
+
+
+  <!-- PROFILE INFORMATION -->
+
+  <div class="panel">
+
+    <label for="nickname">Display Nickname</label>
+
+    <input
+      id="nickname"
+      maxlength="24"
+      placeholder="Choose a nickname"
+    >
+
+    <button class="primary" onclick="saveNickname()">
+      Save Profile
+    </button>
+
+    <p id="profile-message" aria-live="polite"></p>
+
+  </div>
+
+
+  <!-- XP AND LEVEL -->
+
+  <div class="panel xp-profile-card">
+
+    <div class="xp-topline">
+      <span>⭐ NEXORA LEVEL</span>
+      <strong id="profile-level">Level 1</strong>
     </div>
 
-    <div class="panel">
-      <label for="nickname">Display nickname</label>
-      <input id="nickname" maxlength="24" placeholder="Choose a nickname">
-      <button class="primary" onclick="saveNickname()">Save Profile</button>
-      <p id="profile-message"></p>
-      <p class="notice">Use a nickname. Do not add private information such as your phone number or home address.</p>
-    </div>
-  </section>
-
-  <!-- SETTINGS -->
-  <section id="settings" class="page hidden">
-    <div class="section-heading">
-      <span class="eyebrow">MAKE IT YOURS</span>
-      <h1>⚙ Settings</h1>
+    <div class="xp-total">
+      <strong id="profile-xp">0</strong>
+      <span> XP</span>
     </div>
 
-    <div class="panel">
-      <label for="theme">Appearance</label>
-      <select id="theme" onchange="changeTheme(this.value)">
-        <option value="dark">Dark Theme</option>
-        <option value="light">Light Theme</option>
-        <option value="system">System Default</option>
-      </select>
-
-      <label for="settings-language">Language</label>
-      <select id="settings-language" onchange="changeLanguage(this.value)">
-        <option value="en">English</option>
-        <option value="hi">हिन्दी</option>
-      </select>
-
-      <h3>Session</h3>
-      <button class="outline" onclick="logout()">Sign Out</button>
-
-      <h3>About NEXORA</h3>
-      <p>Explore Beyond Tomorrow.</p>
-      <p>Version 2.2 Preview · Voice-free welcome experience</p>
+    <div class="xp-track">
+      <span id="profile-xp-bar"></span>
     </div>
-  </section>
 
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <button type="button" data-page="home" onclick="showPage('home')" aria-label="Home">⌂<small>Home</small></button>
-    <button type="button" data-page="ai" onclick="showPage('ai')" aria-label="AI Zone">🤖<small>AI</small></button>
-    <button type="button" data-page="space" onclick="showPage('space')" aria-label="Space Zone">🌌<small>Space</small></button>
-    <button type="button" data-page="learning" onclick="showPage('learning')" aria-label="Learning Zone">📚<small>Learn</small></button>
-    <button type="button" data-page="brain" onclick="showPage('brain')" aria-label="Brain Zone">🧠<small>Brain</small></button>
-  </nav>
+    <p id="profile-xp-next" class="xp-caption">
+      0 / 100 XP to next level
+    </p>
+
+    <h3>Progress History</h3>
+
+    <div id="xp-history" class="xp-history">
+      <p>Your XP journey will appear here.</p>
+    </div>
+
+  </div>
+
+
+  <!-- ACHIEVEMENTS -->
+
+  <div class="panel">
+
+    <h2>🏆 My Achievements</h2>
+
+    <div id="profile-achievements"></div>
+
+  </div>
+
+
+  <!-- PROJECTS -->
+
+  <div class="panel">
+
+    <h2>🚀 My Projects</h2>
+
+    <div id="profile-projects">
+      <p>Your projects will appear here.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     11. SETTINGS
+===================================== -->
+
+<section id="settings" class="page hidden">
+
+  <div class="section-heading">
+
+    <span class="eyebrow">MAKE IT YOURS</span>
+
+    <h1>⚙ Settings</h1>
+
+    <p>Manage your NEXORA experience.</p>
+
+  </div>
+
+
+  <div class="panel">
+
+    <h2>Appearance</h2>
+
+    <label for="theme">Theme</label>
+
+    <select id="theme" onchange="changeTheme(this.value)">
+
+      <option value="dark">Dark Theme</option>
+
+      <option value="light">Light Theme</option>
+
+      <option value="system">System Default</option>
+
+    </select>
+
+
+    <h2>Language</h2>
+
+    <label for="settings-language">App Language</label>
+
+    <select
+      id="settings-language"
+      onchange="changeLanguage(this.value)"
+    >
+
+      <option value="en">English</option>
+
+      <option value="hi">हिन्दी</option>
+
+    </select>
+
+
+    <h2>Country</h2>
+
+    <input
+      id="settings-country"
+      placeholder="Your country"
+    >
+
+    <button class="secondary" onclick="saveSettingsCountry()">
+      Save Country
+    </button>
+
+  </div>
+
+
+  <!-- PRIVACY -->
+
+  <div class="panel">
+
+    <h2>🔒 Privacy</h2>
+
+    <p>
+      Your preview progress and profile are stored locally
+      on this device.
+    </p>
+
+    <button class="outline" onclick="showPrivacyInfo()">
+      Privacy Information
+    </button>
+
+  </div>
+
+
+  <!-- NOTIFICATIONS -->
+
+  <div class="panel">
+
+    <h2>🔔 Notifications</h2>
+
+    <label for="notifications">Daily Reminders</label>
+
+    <select id="notifications" onchange="saveNotificationSetting(this.value)">
+
+      <option value="off">Off</option>
+
+      <option value="on">On</option>
+
+    </select>
+
+    <p class="notice">
+      Notification support depends on browser permissions.
+    </p>
+
+  </div>
+
+
+  <!-- SESSION -->
+
+  <div class="panel">
+
+    <h2>Account & Session</h2>
+
+    <button class="outline full" onclick="logout()">
+      Sign Out
+    </button>
+
+    <h3>About NEXORA</h3>
+
+    <p>Explore Beyond Tomorrow.</p>
+
+    <p>Version 3.0 Preview</p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     12. GLOBAL CONTENT MODAL
+===================================== -->
+
+<div id="content-modal" class="modal hidden">
+
+  <div class="modal-content">
+
+    <button
+      class="modal-close"
+      onclick="closeContentModal()"
+      aria-label="Close"
+    >
+      ✕
+    </button>
+
+    <h2 id="modal-title">Explore</h2>
+
+    <div id="modal-body"></div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================
+     13. BOTTOM NAVIGATION
+===================================== -->
+
+<nav class="bottom-nav" aria-label="Main navigation">
+
+  <button
+    class="active"
+    data-page="home"
+    onclick="showPage('home')"
+  >
+    ⌂
+    <small>Home</small>
+  </button>
+
+  <button
+    data-page="ai"
+    onclick="showPage('ai')"
+  >
+    🤖
+    <small>AI</small>
+  </button>
+
+  <button
+    data-page="space"
+    onclick="showPage('space')"
+  >
+    🌌
+    <small>Space</small>
+  </button>
+
+  <button
+    data-page="learning"
+    onclick="showPage('learning')"
+  >
+    📚
+    <small>Learn</small>
+  </button>
+
+  <button
+    data-page="brain"
+    onclick="showPage('brain')"
+  >
+    🧠
+    <small>Brain</small>
+  </button>
+
+</nav>
+
 
 </main>
 
-<noscript><div class="noscript-message">NEXORA needs JavaScript enabled to run. Please enable JavaScript and reload this page.</div></noscript>
+
+<!-- =====================================
+     14. FOOTER
+===================================== -->
 
 <footer id="footer" class="hidden">
+
   NEXORA © 2026 · EXPLORE BEYOND TOMORROW
+
 </footer>
 
+
+<!-- =====================================
+     15. JAVASCRIPT
+===================================== -->
+
 <script src="script.js" defer></script>
+
 </body>
 </html>
