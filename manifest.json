@@ -1,15 +1,13 @@
 {
-  "id": "./",
-  "name": "NEXORA - Explore Beyond Tomorrow",
+  "name": "NEXORA",
   "short_name": "NEXORA",
-  "description": "Explore AI, Space, Technology and Learning with NEXORA.",
+  "description": "Explore Beyond Tomorrow.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#080d1c",
-  "theme_color": "#080d1c",
-  "lang": "en",
+  "background_color": "#070b18",
+  "theme_color": "#070b18",
   "categories": [
     "education",
     "science",
@@ -17,14 +15,16 @@
   ],
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
